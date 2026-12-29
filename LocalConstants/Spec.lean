@@ -4,6 +4,10 @@ import LocalConstants.Finite.HasseDavenport
 import LocalConstants.Finite.Stickelberger
 import LocalConstants.Finite.Bernoulli
 import LocalConstants.Finite.UnitGroupFourier
+import LocalConstants.Local.LocalField
+import LocalConstants.Local.Kummer
+import LocalConstants.Local.Character
+import LocalConstants.Local.TateConstant
 import LocalConstants.Packages.Stickelberger
 import LocalConstants.Packages.Bernoulli
 import LocalConstants.Packages.HasseDavenport
@@ -24,7 +28,9 @@ The definitions and statements submitted for approval, frozen for audit.
 This file changes only at gates: new spec theorems and definition guards at a statement gate,
 uncommented axiom guards at a proof gate.
 
-Status: the finite part (F0) is at its proof gate. Its theorems are proved.
+Status: the finite part (F0) is at its proof gate. Its theorems are proved. The local part (L0)
+is at its statement gate: its statements, and `oddBernoulliNonvanishing`, await their proofs, and
+their axiom guards are commented out.
 -/
 
 set_option linter.style.longLine false
@@ -546,6 +552,521 @@ theorem spec_mem_iff_forall_dirichletCharacter {D : ℕ} [NeZero D] (H : Subgrou
     v ∈ H ↔ ∀ χ : DirichletCharacter ℂ D, (∀ u ∈ H, χ (u : ZMod D) = 1) → χ (v : ZMod D) = 1 :=
   mem_iff_forall_dirichletCharacter H v
 
+/-! ## Statement: the package `OddBernoulliNonvanishing` is discharged (L0) -/
+
+theorem spec_oddBernoulliNonvanishing : OddBernoulliNonvanishing :=
+  oddBernoulliNonvanishing
+
+/-! ## Definitions (L0) -/
+
+/--
+info: def LocalConstants.unitFiltration.{u_1} : {K : Type u_1} →
+  [inst : Field K] → AddValuation K (WithTop ℤ) → ℕ → Subgroup Kˣ :=
+fun {K} [Field K] v m ↦ { carrier := {u | v ↑u = 0 ∧ ↑↑m ≤ v (↑u - 1)}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }
+-/
+#guard_msgs in
+#print unitFiltration
+
+/--
+info: def LocalConstants.primeZPow.{u_1} : {K : Type u_1} →
+  [inst : Field K] → AddValuation K (WithTop ℤ) → ℤ → AddSubgroup K :=
+fun {K} [Field K] v m ↦ { carrier := {x | ↑m ≤ v x}, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+-/
+#guard_msgs in
+#print primeZPow
+
+/--
+info: def LocalConstants.normalizedValuation.{u_1} : (K : Type u_1) →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] →
+      [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → AddValuation K (WithTop ℤ) :=
+fun K [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] ↦
+  AddValuation.of
+    (fun x ↦
+      if x = 0 then ⊤
+      else ↑(-((IsNonarchimedeanLocalField.valueGroupWithZeroIsoInt K) ((ValuativeRel.valuation K) x)).log))
+    ⋯ ⋯ ⋯ ⋯
+-/
+#guard_msgs in
+#print normalizedValuation
+
+/--
+info: def LocalConstants.ramificationIdx.{u_1, u_2} : (K : Type u_1) →
+  (L : Type u_2) →
+    [inst : Field K] →
+      [inst_1 : ValuativeRel K] →
+        [inst_2 : Field L] →
+          [inst_3 : ValuativeRel L] →
+            [inst_4 : TopologicalSpace L] →
+              [IsNonarchimedeanLocalField L] → [inst_6 : Algebra K L] → [ValuativeExtension K L] → ℕ :=
+fun K L [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
+    [Algebra K L] [ValuativeExtension K L] ↦
+  (IsLocalRing.maximalIdeal ↥(ValuativeRel.valuation L).integer).ramificationIdx ↥(ValuativeRel.valuation K).integer
+-/
+#guard_msgs in
+#print LocalConstants.ramificationIdx
+
+/--
+info: def LocalConstants.IsTame.{u_1, u_2} : (K : Type u_1) →
+  (L : Type u_2) →
+    [inst : Field K] →
+      [inst_1 : ValuativeRel K] →
+        [inst_2 : TopologicalSpace K] →
+          [IsNonarchimedeanLocalField K] →
+            [inst_4 : Field L] →
+              [inst_5 : ValuativeRel L] →
+                [inst_6 : TopologicalSpace L] →
+                  [IsNonarchimedeanLocalField L] → [inst_8 : Algebra K L] → [ValuativeExtension K L] → Prop :=
+fun K L [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L]
+    [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] ↦
+  ¬ringChar (IsLocalRing.ResidueField ↥(ValuativeRel.valuation K).integer) ∣ ramificationIdx K L
+-/
+#guard_msgs in
+#print IsTame
+
+/--
+info: def LocalConstants.IsSmooth.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] → [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → (Kˣ →* ℂˣ) → Prop :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] θ ↦
+  ∃ m, ∀ u ∈ unitFiltration 𝓋[K] m, θ u = 1
+-/
+#guard_msgs in
+#print IsSmooth
+
+/--
+info: def LocalConstants.conductorExponent.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] → [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → (Kˣ →* ℂˣ) → ℕ :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] θ ↦
+  sInf {a | ∀ u ∈ unitFiltration 𝓋[K] a, θ u = 1}
+-/
+#guard_msgs in
+#print conductorExponent
+
+/--
+info: def LocalConstants.depth.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] → [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → (Kˣ →* ℂˣ) → ℕ :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] θ ↦ conductorExponent θ - 1
+-/
+#guard_msgs in
+#print LocalConstants.depth
+
+/--
+info: def LocalConstants.HasLevel.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] →
+      [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → AddChar K ℂ → ℤ → Prop :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] ψ l ↦
+  (∀ x ∈ primeZPow 𝓋[K] l, ψ x = 1) ∧ ∃ x ∈ primeZPow 𝓋[K] (l - 1), ψ x ≠ 1
+-/
+#guard_msgs in
+#print HasLevel
+
+/--
+info: def LocalConstants.level.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] → [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → AddChar K ℂ → ℤ :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] ψ ↦
+  sInf {l | ∀ x ∈ primeZPow 𝓋[K] l, ψ x = 1}
+-/
+#guard_msgs in
+#print LocalConstants.level
+
+/--
+info: def LocalConstants.IsLeadingElement.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] →
+      [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → AddChar K ℂ → (Kˣ →* ℂˣ) → K → Prop :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] ψ θ c ↦
+  ∀ u ∈ unitFiltration 𝓋[K] ((conductorExponent θ + 1) / 2), ↑(θ u) = ψ (c * (↑u - 1))
+-/
+#guard_msgs in
+#print IsLeadingElement
+
+/--
+info: def LocalConstants.normPullback.{u_1, u_2} : {K : Type u_1} →
+  [inst : Field K] → (L : Type u_2) → [inst_1 : Field L] → [Algebra K L] → (Kˣ →* ℂˣ) → Lˣ →* ℂˣ :=
+fun {K} [Field K] L [Field L] [Algebra K L] θ ↦ θ.comp (Units.map (Algebra.norm K))
+-/
+#guard_msgs in
+#print normPullback
+
+/--
+info: def LocalConstants.unitQuotientSum.{u_1} : (K : Type u_1) →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] → [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → ℕ → ℕ → (Kˣ → ℂ) → ℂ :=
+fun K [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] m n f ↦
+  ∑ᶠ (x : ↥(unitFiltration 𝓋[K] m) ⧸ (unitFiltration 𝓋[K] n).subgroupOf (unitFiltration 𝓋[K] m)), f ↑(Quotient.out x)
+-/
+#guard_msgs in
+#print unitQuotientSum
+
+/--
+info: def LocalConstants.tateGaussSum.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] →
+      [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → (Kˣ →* ℂˣ) → AddChar K ℂ → Kˣ → ℂ :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] θ ψ c ↦
+  ↑(↑(Nat.card (IsLocalRing.ResidueField ↥(ValuativeRel.valuation K).integer)) ^ (-↑(conductorExponent θ) / 2)) *
+    unitQuotientSum K 0 (conductorExponent θ) fun u ↦ ↑(θ⁻¹ (c * u)) * ψ ↑(c * u)
+-/
+#guard_msgs in
+#print tateGaussSum
+
+/--
+info: def LocalConstants.tateEpsilon.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [inst_1 : ValuativeRel K] →
+      [inst_2 : TopologicalSpace K] → [IsNonarchimedeanLocalField K] → (Kˣ →* ℂˣ) → AddChar K ℂ → ℂ :=
+fun {K} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] θ ψ ↦
+  tateGaussSum θ ψ (Classical.epsilon fun c ↦ 𝓋[K] ↑c = ↑(level ψ - ↑(conductorExponent θ)))
+-/
+#guard_msgs in
+#print tateEpsilon
+
+section L0
+
+/-! The standing context of the local part: `K` is a non-archimedean local field, `L` a finite
+extension of `K`, and `M` a finite extension of `L`. A theorem depends only on the fields that occur
+in its statement. -/
+
+open ValuativeRel Polynomial
+
+variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+  {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
+  [Algebra K L] [ValuativeExtension K L] [FiniteDimensional K L]
+  {M : Type*} [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
+  [Algebra L M] [ValuativeExtension L M] [FiniteDimensional L M]
+  [Algebra K M] [ValuativeExtension K M] [FiniteDimensional K M] [IsScalarTower K L M]
+
+/-! ## Statements: local fields and unit filtrations (L0) -/
+
+omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
+theorem spec_mem_unitFiltration_zero {v : AddValuation K (WithTop ℤ)} {u : Kˣ} :
+    u ∈ unitFiltration v 0 ↔ v (u : K) = 0 :=
+  mem_unitFiltration_zero
+
+omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
+theorem spec_mem_unitFiltration_of_pos {v : AddValuation K (WithTop ℤ)} {m : ℕ} (hm : 0 < m)
+    {u : Kˣ} : u ∈ unitFiltration v m ↔ ((m : ℤ) : WithTop ℤ) ≤ v ((u : K) - 1) :=
+  mem_unitFiltration_of_pos hm
+
+theorem spec_zero_le_normalizedValuation_iff {x : K} : 0 ≤ 𝓋[K] x ↔ x ∈ 𝒪[K] :=
+  zero_le_normalizedValuation_iff
+
+theorem spec_mem_maximalIdeal_pow_iff {x : 𝒪[K]} {m : ℕ} :
+    x ∈ 𝓂[K] ^ m ↔ ((m : ℤ) : WithTop ℤ) ≤ 𝓋[K] (x : K) :=
+  mem_maximalIdeal_pow_iff
+
+variable (K) in
+theorem spec_exists_normalizedValuation_eq (m : ℤ) : ∃ x : Kˣ, 𝓋[K] (x : K) = m :=
+  exists_normalizedValuation_eq K m
+
+theorem spec_eq_normalizedValuation {w : AddValuation K (WithTop ℤ)}
+    (hw : ∀ x, 0 ≤ w x ↔ x ∈ 𝒪[K]) (h1 : ∃ x, w x = 1) : w = 𝓋[K] :=
+  eq_normalizedValuation hw h1
+
+theorem spec_relIndex_unitFiltration {m n : ℕ} (hm : 1 ≤ m) (hmn : m ≤ n) :
+    (𝒰[K] n).relIndex (𝒰[K] m) = Nat.card 𝓀[K] ^ (n - m) :=
+  relIndex_unitFiltration hm hmn
+
+theorem spec_relIndex_unitFiltration_zero {n : ℕ} (hn : 1 ≤ n) :
+    (𝒰[K] n).relIndex (𝒰[K] 0) = (Nat.card 𝓀[K] - 1) * Nat.card 𝓀[K] ^ (n - 1) :=
+  relIndex_unitFiltration_zero hn
+
+theorem spec_existsUnique_eq_zpow_mul_rootsOfUnity_mul {ϖ : Kˣ} (hϖ : 𝓋[K] (ϖ : K) = 1) (x : Kˣ) :
+    ∃! y : ℤ × rootsOfUnity (Nat.card 𝓀[K] - 1) K × 𝒰[K] 1,
+      x = ϖ ^ y.1 * (y.2.1 : Kˣ) * (y.2.2 : Kˣ) :=
+  existsUnique_eq_zpow_mul_rootsOfUnity_mul hϖ x
+
+theorem spec_eq_one_of_pow_eq_one_of_mem_unitFiltration {n : ℕ} (hn : ¬ ringChar 𝓀[K] ∣ n)
+    {ζ : Kˣ} (hζ : ζ ^ n = 1) (hζ' : ζ ∈ 𝒰[K] 1) : ζ = 1 :=
+  eq_one_of_pow_eq_one_of_mem_unitFiltration hn hζ hζ'
+
+/-! ## Statements: extensions, traces and norms (L0) -/
+
+theorem spec_exists_isNonarchimedeanLocalField (K L : Type*) [Field K] [ValuativeRel K]
+    [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Field L] [Algebra K L]
+    [FiniteDimensional K L] :
+    ∃ (_ : ValuativeRel L) (_ : TopologicalSpace L),
+      IsNonarchimedeanLocalField L ∧ ValuativeExtension K L :=
+  exists_isNonarchimedeanLocalField K L
+
+variable (K L) in
+theorem spec_ramificationIdx_pos : 0 < LocalConstants.ramificationIdx K L :=
+  ramificationIdx_pos K L
+
+variable (L) in
+theorem spec_normalizedValuation_algebraMap (x : K) :
+    𝓋[L] (algebraMap K L x) = LocalConstants.ramificationIdx K L • 𝓋[K] x :=
+  normalizedValuation_algebraMap L x
+
+variable (K L) in
+theorem spec_exists_card_residueField_eq_pow :
+    ∃ f : ℕ, Nat.card 𝓀[L] = Nat.card 𝓀[K] ^ f ∧
+      LocalConstants.ramificationIdx K L * f = Module.finrank K L :=
+  exists_card_residueField_eq_pow K L
+
+theorem spec_normalizedValuation_algEquiv (g : L ≃ₐ[K] L) (x : L) : 𝓋[L] (g x) = 𝓋[L] x :=
+  normalizedValuation_algEquiv g x
+
+variable (K L) in
+theorem spec_map_algebraMap_unitFiltration_le (m : ℕ) :
+    (𝒰[K] m).map (Units.map (algebraMap K L : K →* L)) ≤
+      𝒰[L] (LocalConstants.ramificationIdx K L * m) :=
+  map_algebraMap_unitFiltration_le K L m
+
+theorem spec_IsTame_map_trace_primeZPow (h : IsTame K L) (m : ℤ) :
+    (𝔭[L] m).map (Algebra.trace K L).toAddMonoidHom =
+      𝔭[K] ⌈(m : ℚ) / LocalConstants.ramificationIdx K L⌉ :=
+  h.map_trace_primeZPow m
+
+variable (K) in
+theorem spec_exists_norm_one_add_eq {m : ℕ} (hm : 1 ≤ m) {x : L} (hx : x ∈ 𝔭[L] m) :
+    ∃ u ∈ 𝒰[K] ⌈(2 * m : ℚ) / LocalConstants.ramificationIdx K L⌉₊,
+      Algebra.norm K (1 + x) = (1 + Algebra.trace K L x) * (u : K) :=
+  exists_norm_one_add_eq K hm hx
+
+variable (K L) in
+theorem spec_map_norm_unitFiltration_le (m : ℕ) :
+    (𝒰[L] m).map (Units.map (Algebra.norm K)) ≤
+      𝒰[K] ⌈(m : ℚ) / LocalConstants.ramificationIdx K L⌉₊ :=
+  map_norm_unitFiltration_le K L m
+
+variable (K L M) in
+theorem spec_ramificationIdx_mul_ramificationIdx :
+    LocalConstants.ramificationIdx K L * LocalConstants.ramificationIdx L M =
+      LocalConstants.ramificationIdx K M :=
+  ramificationIdx_mul_ramificationIdx K L M
+
+variable (K L M) in
+theorem spec_isTame_iff_of_tower : IsTame K M ↔ IsTame K L ∧ IsTame L M :=
+  isTame_iff_of_tower K L M
+
+theorem spec_IsTame_of_sup_eq_top {L' : Type*} [Field L'] [ValuativeRel L'] [TopologicalSpace L']
+    [IsNonarchimedeanLocalField L'] [Algebra K L'] [ValuativeExtension K L']
+    [FiniteDimensional K L'] [Algebra L' M] [ValuativeExtension L' M] [FiniteDimensional L' M]
+    [IsScalarTower K L' M] (h : IsTame K L) (h' : IsTame K L')
+    (hM : (algebraMap L M).fieldRange ⊔ (algebraMap L' M).fieldRange = ⊤) : IsTame K M :=
+  h.of_sup_eq_top h' hM
+
+/-! ## Statements: adjoining a root of a uniformizer (L0) -/
+
+theorem spec_irreducible_X_pow_sub_C_of_normalizedValuation_eq_one {n : ℕ} (hn : n ≠ 0) {ϖ : K}
+    (hϖ : 𝓋[K] ϖ = 1) : Irreducible (X ^ n - C ϖ : K[X]) :=
+  irreducible_X_pow_sub_C_of_normalizedValuation_eq_one hn hϖ
+
+theorem spec_finrank_eq_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L} (hϖ : 𝓋[K] ϖ = 1)
+    (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) :
+    Module.finrank K L = n :=
+  finrank_eq_of_pow_eq_uniformizer hϖ ht hL
+
+theorem spec_ramificationIdx_eq_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L} (hϖ : 𝓋[K] ϖ = 1)
+    (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) :
+    LocalConstants.ramificationIdx K L = n :=
+  ramificationIdx_eq_of_pow_eq_uniformizer hϖ ht hL
+
+theorem spec_card_residueField_eq_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L} (hϖ : 𝓋[K] ϖ = 1)
+    (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) :
+    Nat.card 𝓀[L] = Nat.card 𝓀[K] :=
+  card_residueField_eq_of_pow_eq_uniformizer hϖ ht hL
+
+theorem spec_normalizedValuation_eq_one_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L}
+    (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ)
+    (hL : IntermediateField.adjoin K {t} = ⊤) : 𝓋[L] t = 1 :=
+  normalizedValuation_eq_one_of_pow_eq_uniformizer hϖ ht hL
+
+theorem spec_isTame_iff_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L} (hϖ : 𝓋[K] ϖ = 1)
+    (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) :
+    IsTame K L ↔ ¬ ringChar 𝓀[K] ∣ n :=
+  isTame_iff_of_pow_eq_uniformizer hϖ ht hL
+
+theorem spec_isGalois_and_exists_generator_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L}
+    (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ)
+    (hL : IntermediateField.adjoin K {t} = ⊤) {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
+    IsGalois K L ∧
+      ∃ g : L ≃ₐ[K] L, g t = algebraMap K L ζ * t ∧ ∀ h, h ∈ Subgroup.zpowers g :=
+  isGalois_and_exists_generator_of_pow_eq_uniformizer hϖ ht hL hζ
+
+theorem spec_trace_zpow_eq_zero_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L} (hϖ : 𝓋[K] ϖ = 1)
+    (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) {j : ℤ}
+    (hj : ¬ (n : ℤ) ∣ j) : Algebra.trace K L (t ^ j) = 0 :=
+  trace_zpow_eq_zero_of_pow_eq_uniformizer hϖ ht hL hj
+
+/-! ## Statements: characters, conductors and levels (L0) -/
+
+theorem spec_isSmooth_iff_continuous {θ : Kˣ →* ℂˣ} : IsSmooth θ ↔ Continuous θ :=
+  isSmooth_iff_continuous
+
+theorem spec_IsSmooth_mul {θ η : Kˣ →* ℂˣ} (hθ : IsSmooth θ) (hη : IsSmooth η) :
+    IsSmooth (θ * η) :=
+  hθ.mul hη
+
+theorem spec_IsSmooth_inv {θ : Kˣ →* ℂˣ} (hθ : IsSmooth θ) : IsSmooth θ⁻¹ :=
+  hθ.inv
+
+theorem spec_conductorExponent_le_iff {θ : Kˣ →* ℂˣ} (hθ : IsSmooth θ) {m : ℕ} :
+    conductorExponent θ ≤ m ↔ ∀ u ∈ 𝒰[K] m, θ u = 1 :=
+  conductorExponent_le_iff hθ
+
+theorem spec_conductorExponent_inv (θ : Kˣ →* ℂˣ) :
+    conductorExponent θ⁻¹ = conductorExponent θ :=
+  conductorExponent_inv θ
+
+theorem spec_conductorExponent_mul_le {θ η : Kˣ →* ℂˣ} (hθ : IsSmooth θ) (hη : IsSmooth η) :
+    conductorExponent (θ * η) ≤ max (conductorExponent θ) (conductorExponent η) :=
+  conductorExponent_mul_le hθ hη
+
+theorem spec_conductorExponent_mul_of_ne {θ η : Kˣ →* ℂˣ} (hθ : IsSmooth θ) (hη : IsSmooth η)
+    (h : conductorExponent θ ≠ conductorExponent η) :
+    conductorExponent (θ * η) = max (conductorExponent θ) (conductorExponent η) :=
+  conductorExponent_mul_of_ne hθ hη h
+
+theorem spec_existsUnique_character_extension {ϖ : Kˣ} (hϖ : 𝓋[K] (ϖ : K) = 1) (z : ℂˣ)
+    (η : rootsOfUnity (Nat.card 𝓀[K] - 1) K →* ℂˣ) (χ : 𝒰[K] 1 →* ℂˣ) :
+    ∃! θ : Kˣ →* ℂˣ, θ ϖ = z ∧ (∀ ζ : rootsOfUnity (Nat.card 𝓀[K] - 1) K, θ (ζ : Kˣ) = η ζ) ∧
+      ∀ u : 𝒰[K] 1, θ (u : Kˣ) = χ u :=
+  existsUnique_character_extension hϖ z η χ
+
+theorem spec_HasLevel_level_eq {ψ : AddChar K ℂ} {l : ℤ} (h : HasLevel ψ l) :
+    LocalConstants.level ψ = l :=
+  h.level_eq
+
+theorem spec_exists_hasLevel_iff {ψ : AddChar K ℂ} :
+    (∃ l, HasLevel ψ l) ↔ Continuous ψ ∧ ψ ≠ 1 :=
+  exists_hasLevel_iff
+
+variable (K) in
+theorem spec_exists_hasLevel_one : ∃ ψ : AddChar K ℂ, HasLevel ψ 1 :=
+  exists_hasLevel_one K
+
+theorem spec_HasLevel_mulShift {ψ : AddChar K ℂ} {l : ℤ} (h : HasLevel ψ l) {β : K} {m : ℤ}
+    (hβ : 𝓋[K] β = m) : HasLevel (ψ.mulShift β) (l - m) :=
+  h.mulShift hβ
+
+/-! ## Statements: leading elements (L0) -/
+
+theorem spec_exists_isLeadingElement {ψ : AddChar K ℂ} {l : ℤ} {θ : Kˣ →* ℂˣ}
+    (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) : ∃ c : Kˣ, IsLeadingElement ψ θ c :=
+  exists_isLeadingElement hψ ha
+
+theorem spec_IsLeadingElement_normalizedValuation_eq {ψ : AddChar K ℂ} {l : ℤ} {θ : Kˣ →* ℂˣ}
+    (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) {c : K} (hc : IsLeadingElement ψ θ c) :
+    𝓋[K] c = (l - conductorExponent θ : ℤ) :=
+  hc.normalizedValuation_eq hψ ha
+
+theorem spec_IsLeadingElement_isLeadingElement_iff {ψ : AddChar K ℂ} {l : ℤ} {θ : Kˣ →* ℂˣ}
+    (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) {c : Kˣ} (hc : IsLeadingElement ψ θ c)
+    (c' : Kˣ) :
+    IsLeadingElement ψ θ c' ↔ c⁻¹ * c' ∈ 𝒰[K] (conductorExponent θ / 2) :=
+  hc.isLeadingElement_iff hψ ha c'
+
+theorem spec_exists_character_of_isLeadingElement {ψ : AddChar K ℂ} {l : ℤ} (hψ : HasLevel ψ l)
+    {a : ℕ} (ha : 2 ≤ a) {c : K} (hc : 𝓋[K] c = (l - a : ℤ)) {ϖ : Kˣ} (hϖ : 𝓋[K] (ϖ : K) = 1)
+    (z : ℂˣ) (η : rootsOfUnity (Nat.card 𝓀[K] - 1) K →* ℂˣ) :
+    ∃ θ : Kˣ →* ℂˣ, conductorExponent θ = a ∧ IsLeadingElement ψ θ c ∧ θ ϖ = z ∧
+      ∀ ζ : rootsOfUnity (Nat.card 𝓀[K] - 1) K, θ (ζ : Kˣ) = η ζ :=
+  exists_character_of_isLeadingElement hψ ha hc hϖ z η
+
+/-! ## Statements: pullback along the norm (L0) -/
+
+theorem spec_IsTame_hasLevel_traceLift (h : IsTame K L) {ψ : AddChar K ℂ} {l : ℤ}
+    (hψ : HasLevel ψ l) :
+    HasLevel (traceLift L ψ) (LocalConstants.ramificationIdx K L * (l - 1) + 1) :=
+  h.hasLevel_traceLift hψ
+
+variable (L) in
+theorem spec_IsSmooth_normPullback {θ : Kˣ →* ℂˣ} (hθ : IsSmooth θ) :
+    IsSmooth (normPullback L θ) :=
+  hθ.normPullback L
+
+theorem spec_IsTame_depth_normPullback (h : IsTame K L) {θ : Kˣ →* ℂˣ} (hθ : IsSmooth θ) :
+    LocalConstants.depth (normPullback L θ) =
+      LocalConstants.ramificationIdx K L * LocalConstants.depth θ :=
+  h.depth_normPullback hθ
+
+theorem spec_normPullback_apply_eq {ψ : AddChar K ℂ} {θ : Kˣ →* ℂˣ}
+    (hθ : 1 ≤ LocalConstants.depth θ) {b : K} (hb : IsLeadingElement ψ θ b) {u : Lˣ}
+    (hu : ((LocalConstants.ramificationIdx K L * LocalConstants.depth θ : ℕ) : WithTop ℤ) <
+      2 • 𝓋[L] ((u : L) - 1)) :
+    (normPullback L θ u : ℂ) = traceLift L ψ (algebraMap K L b * ((u : L) - 1)) :=
+  normPullback_apply_eq hθ hb hu
+
+theorem spec_IsTame_isLeadingElement_normPullback (h : IsTame K L) {ψ : AddChar K ℂ}
+    {θ : Kˣ →* ℂˣ} (hθ : 1 ≤ LocalConstants.depth θ) {b : K} (hb : IsLeadingElement ψ θ b) :
+    IsLeadingElement (traceLift L ψ) (normPullback L θ) (algebraMap K L b) :=
+  h.isLeadingElement_normPullback hθ hb
+
+variable (L) in
+theorem spec_normPullback_apply_eq_one {θ : Kˣ →* ℂˣ} (hθ : IsSmooth θ)
+    (ha : conductorExponent θ ≤ 1) {u : Lˣ} (hu : u ∈ 𝒰[L] 1) : normPullback L θ u = 1 :=
+  normPullback_apply_eq_one L hθ ha hu
+
+/-! ## Statements: Tate's local constant (L0) -/
+
+theorem spec_unitQuotientSum_eq_sum {m n : ℕ} (hmn : m ≤ n) {f : Kˣ → ℂ}
+    (hf : ∀ u ∈ 𝒰[K] m, ∀ v ∈ 𝒰[K] n, f (u * v) = f u) {s : Finset Kˣ}
+    (hs : Set.BijOn (QuotientGroup.mk : Kˣ → Kˣ ⧸ 𝒰[K] n) s
+      (QuotientGroup.mk '' (𝒰[K] m : Set Kˣ))) :
+    unitQuotientSum K m n f = ∑ u ∈ s, f u :=
+  unitQuotientSum_eq_sum hmn hf hs
+
+theorem spec_tateEpsilon_eq_tateGaussSum {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ}
+    (hθ : IsSmooth θ) (hψ : HasLevel ψ l) {c : Kˣ}
+    (hc : 𝓋[K] (c : K) = (l - conductorExponent θ : ℤ)) :
+    tateEpsilon θ ψ = tateGaussSum θ ψ c :=
+  tateEpsilon_eq_tateGaussSum hθ hψ hc
+
+theorem spec_tateEpsilon_of_conductorExponent_eq_zero {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ}
+    (hθ : IsSmooth θ) (ha : conductorExponent θ = 0) (hψ : HasLevel ψ l) {c : Kˣ}
+    (hc : 𝓋[K] (c : K) = l) :
+    tateEpsilon θ ψ = ((θ c)⁻¹ : ℂˣ) :=
+  tateEpsilon_of_conductorExponent_eq_zero hθ ha hψ hc
+
+theorem spec_tateEpsilon_mulShift {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ} (hθ : IsSmooth θ)
+    (hψ : HasLevel ψ l) (β : Kˣ) :
+    tateEpsilon θ (ψ.mulShift β) = θ β * tateEpsilon θ ψ :=
+  tateEpsilon_mulShift hθ hψ β
+
+theorem spec_tateEpsilon_ne_zero {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ} (hθ : IsSmooth θ)
+    (hψ : HasLevel ψ l) : tateEpsilon θ ψ ≠ 0 :=
+  tateEpsilon_ne_zero hθ hψ
+
+theorem spec_norm_tateEpsilon {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ} (hθ : IsSmooth θ)
+    (hψ : HasLevel ψ l) (h : ∀ x, ‖(θ x : ℂ)‖ = 1) : ‖tateEpsilon θ ψ‖ = 1 :=
+  norm_tateEpsilon hθ hψ h
+
+/-! ## Statements: stationary phase and Deligne's twisting formula (L0) -/
+
+theorem spec_tateEpsilon_eq_unitQuotientSum {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ}
+    (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) {c : Kˣ} (hc : IsLeadingElement ψ θ c) :
+    tateEpsilon θ ψ =
+      (((Nat.card 𝓀[K] : ℝ) ^
+        ((conductorExponent θ : ℝ) / 2 - ((conductorExponent θ + 1) / 2 : ℕ)) : ℝ) : ℂ) *
+        unitQuotientSum K (conductorExponent θ / 2) ((conductorExponent θ + 1) / 2)
+          (fun u ↦ ((θ⁻¹ (c * u) : ℂˣ) : ℂ) * ψ ((c * u : Kˣ) : K)) :=
+  tateEpsilon_eq_unitQuotientSum hψ ha hc
+
+theorem spec_conductorExponent_mul_of_le_half {θ β : Kˣ →* ℂˣ} (ha : 2 ≤ conductorExponent θ)
+    (hβ : IsSmooth β) (hβ' : conductorExponent β ≤ conductorExponent θ / 2) :
+    conductorExponent (θ * β) = conductorExponent θ :=
+  conductorExponent_mul_of_le_half ha hβ hβ'
+
+theorem spec_IsLeadingElement_mul_of_le_half {θ β : Kˣ →* ℂˣ} {ψ : AddChar K ℂ}
+    (ha : 2 ≤ conductorExponent θ) {c : K} (hc : IsLeadingElement ψ θ c) (hβ : IsSmooth β)
+    (hβ' : conductorExponent β ≤ conductorExponent θ / 2) : IsLeadingElement ψ (θ * β) c :=
+  hc.mul_of_le_half ha hβ hβ'
+
+theorem spec_tateEpsilon_mul_of_le_half {θ β : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ}
+    (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) {c : Kˣ} (hc : IsLeadingElement ψ θ c)
+    (hβ : IsSmooth β) (hβ' : conductorExponent β ≤ conductorExponent θ / 2) :
+    tateEpsilon (θ * β) ψ = ((β c)⁻¹ : ℂˣ) * tateEpsilon θ ψ :=
+  tateEpsilon_mul_of_le_half hψ ha hc hβ hβ'
+
+end L0
+
 /-! ## Axiom guards (F0)
 
 Each guard expects exactly the standard axioms it uses. -/
@@ -761,6 +1282,274 @@ info: 'LocalConstants.OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff' depends
 /-- info: 'LocalConstants.mem_iff_forall_dirichletCharacter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms mem_iff_forall_dirichletCharacter
+
+/-! ## Axiom guards (L0)
+
+To be enabled at the proof gate of the local part. -/
+
+-- /-- info: 'LocalConstants.oddBernoulliNonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms oddBernoulliNonvanishing
+
+-- /-- info: 'LocalConstants.mem_unitFiltration_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms mem_unitFiltration_zero
+
+-- /-- info: 'LocalConstants.mem_unitFiltration_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms mem_unitFiltration_of_pos
+
+-- /-- info: 'LocalConstants.zero_le_normalizedValuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms zero_le_normalizedValuation_iff
+
+-- /-- info: 'LocalConstants.mem_maximalIdeal_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms mem_maximalIdeal_pow_iff
+
+-- /-- info: 'LocalConstants.exists_normalizedValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_normalizedValuation_eq
+
+-- /-- info: 'LocalConstants.eq_normalizedValuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms eq_normalizedValuation
+
+-- /-- info: 'LocalConstants.relIndex_unitFiltration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms relIndex_unitFiltration
+
+-- /-- info: 'LocalConstants.relIndex_unitFiltration_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms relIndex_unitFiltration_zero
+
+-- /-- info: 'LocalConstants.existsUnique_eq_zpow_mul_rootsOfUnity_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms existsUnique_eq_zpow_mul_rootsOfUnity_mul
+
+-- /-- info: 'LocalConstants.eq_one_of_pow_eq_one_of_mem_unitFiltration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms eq_one_of_pow_eq_one_of_mem_unitFiltration
+
+-- /-- info: 'LocalConstants.exists_isNonarchimedeanLocalField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_isNonarchimedeanLocalField
+
+-- /-- info: 'LocalConstants.ramificationIdx_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms ramificationIdx_pos
+
+-- /-- info: 'LocalConstants.normalizedValuation_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms normalizedValuation_algebraMap
+
+-- /-- info: 'LocalConstants.exists_card_residueField_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_card_residueField_eq_pow
+
+-- /-- info: 'LocalConstants.normalizedValuation_algEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms normalizedValuation_algEquiv
+
+-- /-- info: 'LocalConstants.map_algebraMap_unitFiltration_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms map_algebraMap_unitFiltration_le
+
+-- /-- info: 'LocalConstants.IsTame.map_trace_primeZPow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsTame.map_trace_primeZPow
+
+-- /-- info: 'LocalConstants.exists_norm_one_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_norm_one_add_eq
+
+-- /-- info: 'LocalConstants.map_norm_unitFiltration_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms map_norm_unitFiltration_le
+
+-- /-- info: 'LocalConstants.ramificationIdx_mul_ramificationIdx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms ramificationIdx_mul_ramificationIdx
+
+-- /-- info: 'LocalConstants.isTame_iff_of_tower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms isTame_iff_of_tower
+
+-- /-- info: 'LocalConstants.IsTame.of_sup_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsTame.of_sup_eq_top
+
+-- /--
+-- info: 'LocalConstants.irreducible_X_pow_sub_C_of_normalizedValuation_eq_one' depends on axioms: [propext,
+--  Classical.choice,
+--  Quot.sound]
+-- -/
+-- #guard_msgs in
+-- #print axioms irreducible_X_pow_sub_C_of_normalizedValuation_eq_one
+
+-- /-- info: 'LocalConstants.finrank_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms finrank_eq_of_pow_eq_uniformizer
+
+-- /-- info: 'LocalConstants.ramificationIdx_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms ramificationIdx_eq_of_pow_eq_uniformizer
+
+-- /-- info: 'LocalConstants.card_residueField_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms card_residueField_eq_of_pow_eq_uniformizer
+
+-- /--
+-- info: 'LocalConstants.normalizedValuation_eq_one_of_pow_eq_uniformizer' depends on axioms: [propext,
+--  Classical.choice,
+--  Quot.sound]
+-- -/
+-- #guard_msgs in
+-- #print axioms normalizedValuation_eq_one_of_pow_eq_uniformizer
+
+-- /-- info: 'LocalConstants.isTame_iff_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms isTame_iff_of_pow_eq_uniformizer
+
+-- /--
+-- info: 'LocalConstants.isGalois_and_exists_generator_of_pow_eq_uniformizer' depends on axioms: [propext,
+--  Classical.choice,
+--  Quot.sound]
+-- -/
+-- #guard_msgs in
+-- #print axioms isGalois_and_exists_generator_of_pow_eq_uniformizer
+
+-- /-- info: 'LocalConstants.trace_zpow_eq_zero_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms trace_zpow_eq_zero_of_pow_eq_uniformizer
+
+-- /-- info: 'LocalConstants.isSmooth_iff_continuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms isSmooth_iff_continuous
+
+-- /-- info: 'LocalConstants.IsSmooth.mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsSmooth.mul
+
+-- /-- info: 'LocalConstants.IsSmooth.inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsSmooth.inv
+
+-- /-- info: 'LocalConstants.conductorExponent_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms conductorExponent_le_iff
+
+-- /-- info: 'LocalConstants.conductorExponent_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms conductorExponent_inv
+
+-- /-- info: 'LocalConstants.conductorExponent_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms conductorExponent_mul_le
+
+-- /-- info: 'LocalConstants.conductorExponent_mul_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms conductorExponent_mul_of_ne
+
+-- /-- info: 'LocalConstants.existsUnique_character_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms existsUnique_character_extension
+
+-- /-- info: 'LocalConstants.HasLevel.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms HasLevel.level_eq
+
+-- /-- info: 'LocalConstants.exists_hasLevel_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_hasLevel_iff
+
+-- /-- info: 'LocalConstants.exists_hasLevel_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_hasLevel_one
+
+-- /-- info: 'LocalConstants.HasLevel.mulShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms HasLevel.mulShift
+
+-- /-- info: 'LocalConstants.exists_isLeadingElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_isLeadingElement
+
+-- /-- info: 'LocalConstants.IsLeadingElement.normalizedValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsLeadingElement.normalizedValuation_eq
+
+-- /-- info: 'LocalConstants.IsLeadingElement.isLeadingElement_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsLeadingElement.isLeadingElement_iff
+
+-- /-- info: 'LocalConstants.exists_character_of_isLeadingElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms exists_character_of_isLeadingElement
+
+-- /-- info: 'LocalConstants.IsTame.hasLevel_traceLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsTame.hasLevel_traceLift
+
+-- /-- info: 'LocalConstants.IsSmooth.normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsSmooth.normPullback
+
+-- /-- info: 'LocalConstants.IsTame.depth_normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsTame.depth_normPullback
+
+-- /-- info: 'LocalConstants.normPullback_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms normPullback_apply_eq
+
+-- /-- info: 'LocalConstants.IsTame.isLeadingElement_normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsTame.isLeadingElement_normPullback
+
+-- /-- info: 'LocalConstants.normPullback_apply_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms normPullback_apply_eq_one
+
+-- /-- info: 'LocalConstants.unitQuotientSum_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms unitQuotientSum_eq_sum
+
+-- /-- info: 'LocalConstants.tateEpsilon_eq_tateGaussSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms tateEpsilon_eq_tateGaussSum
+
+-- /-- info: 'LocalConstants.tateEpsilon_of_conductorExponent_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms tateEpsilon_of_conductorExponent_eq_zero
+
+-- /-- info: 'LocalConstants.tateEpsilon_mulShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms tateEpsilon_mulShift
+
+-- /-- info: 'LocalConstants.tateEpsilon_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms tateEpsilon_ne_zero
+
+-- /-- info: 'LocalConstants.norm_tateEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms norm_tateEpsilon
+
+-- /-- info: 'LocalConstants.tateEpsilon_eq_unitQuotientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms tateEpsilon_eq_unitQuotientSum
+
+-- /-- info: 'LocalConstants.conductorExponent_mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms conductorExponent_mul_of_le_half
+
+-- /-- info: 'LocalConstants.IsLeadingElement.mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms IsLeadingElement.mul_of_le_half
+
+-- /-- info: 'LocalConstants.tateEpsilon_mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- #guard_msgs in
+-- #print axioms tateEpsilon_mul_of_le_half
 
 /-! ## Non-vacuity
 

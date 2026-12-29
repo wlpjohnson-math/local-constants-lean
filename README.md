@@ -9,7 +9,7 @@ packages": structures that record published theorems resting on foundations Math
 
 ## Status
 
-Work in progress; nothing proved yet. The finite part is stated (statement gate F0); the local modules are placeholders.
+Work in progress. The finite part (F0) is proved; the local part needed for characters (L0: local fields, leading elements, Tate's constant) is stated, not proved; the other local modules are placeholders.
 
 ## Layout
 

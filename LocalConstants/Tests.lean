@@ -3,12 +3,15 @@ import LocalConstants.Finite.GaussSum
 import LocalConstants.Finite.Stickelberger
 import LocalConstants.Finite.Bernoulli
 import LocalConstants.Finite.UnitGroupFourier
+import LocalConstants.Local.Kummer
+import LocalConstants.Local.TateConstant
 
 /-!
 # Sanity tests
 
-Small cases and evaluations that check the definitions of this library. Nothing here depends on a
-theorem whose proof is still open.
+Small cases and evaluations that check the definitions of this library. The tests of the finite part
+depend on no open theorem. The tests of the local part that use a theorem whose proof is still open
+say so in their docstring.
 -/
 
 open LocalConstants NumberField
@@ -152,5 +155,124 @@ theorem crtComponent_one {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ι → 
   have h' := h.map (ZMod.prodEquivPi m hm).symm
   rw [MulChar.one_apply_coe]
   exact MulChar.one_apply h'
+
+/-! ### Local fields: unit filtration and normalized valuation -/
+
+section Local
+
+open ValuativeRel
+
+local instance : Fact (Nat.Prime 3) := ⟨by decide⟩
+
+theorem addValuation_three : Padic.addValuation (3 : ℚ_[3]) = ((1 : ℤ) : WithTop ℤ) := by
+  rw [Padic.addValuation.apply (by norm_num)]
+  exact congrArg _ (Padic.valuation_p (p := 3))
+
+/-- In `ℚ_3`, `4 = 1 + 3` lies in `U^1`. -/
+theorem four_mem_unitFiltration_one :
+    Units.mk0 (4 : ℚ_[3]) (by norm_num) ∈ unitFiltration Padic.addValuation 1 := by
+  rw [mem_unitFiltration_of_pos one_pos, Units.val_mk0, show (4 : ℚ_[3]) - 1 = 3 by norm_num,
+    addValuation_three]
+  rfl
+
+/-- In `ℚ_3`, `4 = 1 + 3` does not lie in `U^2`. -/
+theorem four_notMem_unitFiltration_two :
+    Units.mk0 (4 : ℚ_[3]) (by norm_num) ∉ unitFiltration Padic.addValuation 2 := by
+  rw [mem_unitFiltration_of_pos two_pos, Units.val_mk0, show (4 : ℚ_[3]) - 1 = 3 by norm_num,
+    addValuation_three, WithTop.coe_le_coe]
+  norm_num
+
+/-- In `ℚ_3`, `3` is not in `U^0 = 𝒪^×`. -/
+theorem three_notMem_unitFiltration_zero :
+    Units.mk0 (3 : ℚ_[3]) (by norm_num) ∉ unitFiltration Padic.addValuation 0 := by
+  rw [mem_unitFiltration_zero, Units.val_mk0, addValuation_three, ← WithTop.coe_zero,
+    WithTop.coe_inj]
+  norm_num
+
+/-- `1/3 ∈ 𝔭^(-1)` in `ℚ_3`: the fractional ideals are indexed by `ℤ`. -/
+theorem inv_three_mem_primeZPow : (3 : ℚ_[3])⁻¹ ∈ primeZPow Padic.addValuation (-1) := by
+  have h : (3 : ℚ_[3])⁻¹ ≠ 0 := by norm_num
+  rw [mem_primeZPow, Padic.addValuation.apply h, Padic.valuation_inv, WithTop.coe_le_coe]
+  exact (congrArg Neg.neg (Padic.valuation_p (p := 3))).ge
+
+/-- On `ℚ_p` the normalized valuation is Mathlib's `Padic.addValuation`. (Uses
+`eq_normalizedValuation`.) -/
+theorem normalizedValuation_padic (p : ℕ) [Fact p.Prime] :
+    𝓋[ℚ_[p]] = Padic.addValuation := by
+  refine (eq_normalizedValuation (fun x ↦ ?_) ⟨(p : ℚ_[p]), ?_⟩).symm
+  · have h := (Padic.norm_lt_norm_iff_mulValuation_lt (x := 1) (y := x)).not
+    rw [map_one, norm_one, not_lt, not_lt] at h
+    rw [Valuation.mem_integer_iff,
+      (isEquiv (valuation ℚ_[p]) (Padic.mulValuation (p := p))).le_one_iff_le_one, ← h,
+      Padic.norm_le_one_iff_val_nonneg]
+    rcases eq_or_ne x 0 with rfl | hx
+    · simp
+    · rw [Padic.addValuation.apply hx]
+      exact WithTop.coe_le_coe
+  · rw [Padic.addValuation.apply (by exact_mod_cast (Fact.out : p.Prime).ne_zero)]
+    exact congrArg _ Padic.valuation_p
+
+variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+
+/-- `K/K` is tame, with `e = 1`. (Uses `normalizedValuation_algebraMap`.) -/
+theorem ramificationIdx_self [ValuativeExtension K K] : ramificationIdx K K = 1 := by
+  obtain ⟨x, hx⟩ := exists_normalizedValuation_eq K 1
+  have h := normalizedValuation_algebraMap K (x : K)
+  rw [Algebra.algebraMap_self, RingHom.id_apply, hx, ← WithTop.coe_nsmul, WithTop.coe_inj] at h
+  simpa using h.symm
+
+/-! ### Characters of local fields -/
+
+/-- `⌈a/2⌉` is `(a + 1) / 2` and `⌊a/2⌋` is `a / 2`, in `ℕ`. -/
+theorem ceil_half (a : ℕ) : ⌈(a : ℚ) / 2⌉₊ = (a + 1) / 2 := by
+  apply le_antisymm
+  · rw [Nat.ceil_le, div_le_iff₀ two_pos]
+    exact_mod_cast (by omega : a ≤ (a + 1) / 2 * 2)
+  · have h : a ≤ ⌈(a : ℚ) / 2⌉₊ * 2 := by
+      have := Nat.le_ceil ((a : ℚ) / 2)
+      rw [div_le_iff₀ two_pos] at this
+      exact_mod_cast this
+    omega
+
+/-- The trivial character is smooth, with `a = 0` and `d = 0`. -/
+theorem conductorExponent_one : IsSmooth (1 : Kˣ →* ℂˣ) ∧
+    conductorExponent (1 : Kˣ →* ℂˣ) = 0 ∧ depth (1 : Kˣ →* ℂˣ) = 0 := by
+  have h : conductorExponent (1 : Kˣ →* ℂˣ) = 0 := Nat.sInf_eq_zero.2 (Or.inl fun _ _ ↦ rfl)
+  exact ⟨⟨0, fun _ _ ↦ rfl⟩, h, by rw [depth, h]⟩
+
+/-- The trivial additive character has no level. -/
+theorem not_hasLevel_one (l : ℤ) : ¬ HasLevel (1 : AddChar K ℂ) l :=
+  fun ⟨_, _, _, h⟩ ↦ h (one_apply _)
+
+/-- A sum over the trivial quotient `U^m/U^m` has one term. -/
+theorem unitQuotientSum_self (m : ℕ) (f : Kˣ → ℂ) (z : ℂ) (hf : ∀ u ∈ 𝒰[K] m, f u = z) :
+    unitQuotientSum K m m f = z := by
+  have : Subsingleton (𝒰[K] m ⧸ (𝒰[K] m).subgroupOf (𝒰[K] m)) := by
+    rw [Subgroup.subgroupOf_self]
+    exact QuotientGroup.subsingleton_quotient_top
+  rw [unitQuotientSum, finsum_eq_single _ ((1 : 𝒰[K] m) : 𝒰[K] m ⧸ _)
+    fun x hx ↦ absurd (Subsingleton.elim _ _) hx]
+  exact hf _ (Subtype.property _)
+
+/-- `ε(1, 1/2, ψ) = 1`, from the definition. (Uses `HasLevel.level_eq` and
+`exists_normalizedValuation_eq`.) -/
+theorem tateEpsilon_one {ψ : AddChar K ℂ} {l : ℤ} (hψ : HasLevel ψ l) :
+    tateEpsilon (1 : Kˣ →* ℂˣ) ψ = 1 := by
+  have h := Classical.epsilon_spec (exists_normalizedValuation_eq K l)
+  rw [tateEpsilon, tateGaussSum, conductorExponent_one.2.1, hψ.level_eq,
+    unitQuotientSum_self 0 _ 1]
+  · simp
+  · intro u hu
+    have h1 : ψ ((Classical.epsilon (fun c : Kˣ ↦ 𝓋[K] (c : K) = l) * u : Kˣ) : K) = 1 := by
+      refine hψ.1 _ ?_
+      rw [mem_primeZPow, Units.val_mul, AddValuation.map_mul, h, hu.1, add_zero]
+    simpa using h1
+
+/-- The parameters of Construction 3.1 of the depth-bounded paper: `a(ξ) = W + 1` and `a(μ) = 2`
+satisfy the hypotheses of Deligne's formula exactly when `W ≥ 3`. -/
+theorem two_le_half_iff (W : ℕ) : 2 ≤ (W + 1) / 2 ↔ 3 ≤ W := by
+  omega
+
+end Local
 
 end LocalConstantsTests

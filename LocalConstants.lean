@@ -5,6 +5,8 @@ import LocalConstants.Finite.HasseDavenport
 import LocalConstants.Finite.Bernoulli
 import LocalConstants.Finite.UnitGroupFourier
 import LocalConstants.Local.LocalField
+import LocalConstants.Local.Kummer
+import LocalConstants.Local.Character
 import LocalConstants.Local.Herbrand
 import LocalConstants.Local.WeilGroup
 import LocalConstants.Local.TateConstant

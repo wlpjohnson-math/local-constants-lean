@@ -6,8 +6,9 @@ public import LocalConstants.Finite.Bernoulli
 # Assumption package (temporary): nonvanishing of odd generalized Bernoulli numbers
 
 `LocalConstants.OddBernoulliNonvanishing` records `B_{1,χ} ≠ 0` for odd primitive Dirichlet
-characters `χ`. It is to be replaced by a proof, from `LFunction_zero_eq_neg_bernoulliOne` and
-Mathlib's `DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos`.
+characters `χ`. It is discharged by `LocalConstants.oddBernoulliNonvanishing`, from
+`LFunction_zero_eq_neg_bernoulliOne` and Mathlib's
+`DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos`.
 
 ## References
 
@@ -25,6 +26,11 @@ structure OddBernoulliNonvanishing : Prop where
   /-- `B_{1,χ} ≠ 0` for every odd primitive Dirichlet character `χ` modulo `C ≥ 1`. -/
   bernoulliOne_ne_zero : ∀ {C : ℕ} [NeZero C] (χ : DirichletCharacter ℂ C),
     χ.IsPrimitive → χ.Odd → bernoulliOne χ ≠ 0
+
+/-- The package `OddBernoulliNonvanishing` holds: `B_{1,χ} ≠ 0` for every odd primitive Dirichlet
+character `χ`, of any modulus `C ≥ 1`. -/
+theorem oddBernoulliNonvanishing : OddBernoulliNonvanishing := by
+  sorry
 
 /-- For an odd Dirichlet character `χ` modulo `C`, primitive or not, `B_{1,χ} ≠ 0` if and only if
 `χ₀(ℓ) ≠ 1` for every prime `ℓ ∣ C` not dividing the conductor of `χ`, where `χ₀` is the primitive
