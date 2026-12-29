@@ -1,6 +1,8 @@
 module
 
 public import LocalConstants.Finite.GaussSum
+import LocalConstants.Finite.Lifting
+import Mathlib.FieldTheory.Finite.Trace
 
 /-!
 # The Hasse–Davenport lifting relation
@@ -29,6 +31,18 @@ theorem neg_traceGaussSum_normLift {k K E : Type*} [Field k] [Field K] [Field E]
     [Fintype E] [Algebra k K] [Algebra K E] [Algebra k E] [IsScalarTower k K E]
     {R : Type*} [CommRing R] [IsDomain R] {ψ : AddChar k R} (hψ : ψ ≠ 1) (ρ : MulChar K R) :
     -traceGaussSum ψ (normLift E ρ) = (-traceGaussSum ψ ρ) ^ Module.finrank K E := by
-  sorry
+  have : Finite k := Finite.of_injective _ (algebraMap k K).injective
+  have : Module.Finite k K := Module.Finite.of_finite
+  have : Module.Finite K E := Module.Finite.of_finite
+  have hφ : traceLift K ψ ≠ 1 := by
+    obtain ⟨a, ha⟩ := AddChar.ne_one_iff.1 hψ
+    obtain ⟨x, rfl⟩ := Algebra.trace_surjective k K a
+    exact AddChar.ne_one_iff.2 ⟨x, ha⟩
+  have h : traceGaussSum ψ (normLift E ρ) =
+      ∑ x : E, ρ (Algebra.norm K x) * traceLift K ψ (Algebra.trace K E x) :=
+    Finset.sum_congr rfl fun x _ ↦
+      congrArg (ρ (Algebra.norm K x) * ψ ·) (Algebra.trace_trace (R := k) (S := K) x).symm
+  rw [h, Lifting.sum_apply_norm_mul_apply_trace ρ _ hφ, neg_neg]
+  rfl
 
 end LocalConstants

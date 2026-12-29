@@ -1,6 +1,8 @@
 module
 
 public import LocalConstants.Finite.GaussSum
+import Mathlib.FieldTheory.Finite.Trace
+import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # Assumption package: the Hasse–Davenport product formula
@@ -42,6 +44,43 @@ theorem HasseDavenportProduct.prod_traceGaussSum.{u} (h : HasseDavenportProduct.
     ∏ i ∈ Finset.range (orderOf ξ), traceGaussSum ψ (ρ * ξ ^ i) =
       -(ρ (orderOf ξ : K))⁻¹ ^ orderOf ξ * traceGaussSum ψ (ρ ^ orderOf ξ) *
         ∏ i ∈ Finset.range (orderOf ξ), traceGaussSum ψ (ξ ^ i) := by
-  sorry
+  have : Finite k := Finite.of_injective _ (algebraMap k K).injective
+  have : Module.Finite k K := Module.Finite.of_finite
+  set p := ringChar K with hp
+  have : Fact p.Prime := ⟨CharP.char_is_prime K p⟩
+  let : Algebra (ZMod p) K := ZMod.algebra K p
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ p :=
+    ⟨_, Complex.isPrimitiveRoot_exp p (Fact.out : p.Prime).ne_zero⟩
+  have hφ : traceLift K ψ ≠ 1 := by
+    obtain ⟨a, ha⟩ := AddChar.ne_one_iff.1 hψ
+    obtain ⟨x, rfl⟩ := Algebra.trace_surjective k K a
+    exact AddChar.ne_one_iff.2 ⟨x, ha⟩
+  obtain ⟨c, hc, -⟩ := existsUnique_eq_mulShift_traceChar (k := K) hζ hφ
+  set ψ₀ := AddChar.traceChar K hζ
+  have key : ∀ χ : MulChar K ℂ, traceGaussSum ψ χ = χ⁻¹ (c : K) * gaussSum χ ψ₀ := by
+    intro χ
+    have h1 := traceGaussSum_mulShift (k := K) (K := K) ψ₀ χ c
+    rw [← hc, Algebra.algebraMap_self_apply] at h1
+    have h2 : traceLift K (traceLift K ψ) = traceLift K ψ :=
+      DFunLike.ext _ _ fun x ↦ congrArg (traceLift K ψ) (Algebra.trace_self_apply x)
+    have h3 : traceLift K ψ₀ = ψ₀ :=
+      DFunLike.ext _ _ fun x ↦ congrArg ψ₀ (Algebra.trace_self_apply x)
+    rwa [traceGaussSum, h2, traceGaussSum, h3] at h1
+  have hinv : ∀ χ : MulChar K ℂ, χ⁻¹ (c : K) = (χ c)⁻¹ := fun χ ↦ by
+    rw [MulChar.inv_apply, Ring.inverse_unit]
+    refine eq_inv_of_mul_eq_one_left ?_
+    rw [← map_mul, Units.inv_mul, map_one]
+  have hξ : ξ (c : K) ^ orderOf ξ = 1 := by
+    rw [← MulChar.pow_apply_coe, pow_orderOf_eq_one, MulChar.one_apply_coe]
+  have hne : ∀ χ : MulChar K ℂ, χ (c : K) ≠ 0 := fun χ ↦ (c.isUnit.map χ).ne_zero
+  simp only [key, hinv, Finset.prod_mul_distrib]
+  rw [h.prod_gaussSum hζ ρ ξ]
+  have hcoef : ∏ i ∈ Finset.range (orderOf ξ), ((ρ * ξ ^ i) (c : K))⁻¹ =
+      ((ρ ^ orderOf ξ) (c : K))⁻¹ *
+        ∏ i ∈ Finset.range (orderOf ξ), ((ξ ^ i) (c : K))⁻¹ := by
+    simp only [MulChar.mul_apply, mul_inv, Finset.prod_mul_distrib, Finset.prod_const,
+      Finset.card_range, MulChar.pow_apply_coe, inv_pow]
+  rw [hcoef]
+  ring
 
 end LocalConstants

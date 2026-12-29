@@ -33,6 +33,20 @@ theorem OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff (h : OddBernoulliNonva
     [NeZero C] {χ : DirichletCharacter ℂ C} (hχ : χ.Odd) :
     bernoulliOne χ ≠ 0 ↔ ∀ l ∈ C.primeFactors, ¬ l ∣ χ.conductor →
       χ.primitiveCharacter (l : ZMod χ.conductor) ≠ 1 := by
-  sorry
+  have : NeZero χ.conductor := ⟨DirichletCharacter.conductor_ne_zero χ⟩
+  have h1 : χ ≠ 1 := by
+    rintro rfl
+    rw [DirichletCharacter.Odd, MulChar.one_apply (isUnit_one.neg)] at hχ
+    norm_num at hχ
+  have hodd : χ.primitiveCharacter.Odd := by
+    have h2 := DirichletCharacter.changeLevel_eq_cast_of_dvd χ.primitiveCharacter
+      χ.conductor_dvd_level (-1)
+    rw [DirichletCharacter.changeLevel_primitiveCharacter, Units.val_neg, Units.val_one,
+      ZMod.cast_neg χ.conductor_dvd_level, ZMod.cast_one χ.conductor_dvd_level] at h2
+    exact h2.symm.trans hχ
+  rw [bernoulliOne_eq_mul_prod h1, mul_ne_zero_iff_left
+    (h.bernoulliOne_ne_zero _ χ.primitiveCharacter_isPrimitive hodd), Finset.prod_ne_zero_iff]
+  simp only [Finset.mem_filter, and_imp]
+  exact forall₃_congr fun _ _ _ ↦ sub_ne_zero.trans ne_comm
 
 end LocalConstants

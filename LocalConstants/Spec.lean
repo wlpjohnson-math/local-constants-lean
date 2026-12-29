@@ -24,7 +24,7 @@ The definitions and statements submitted for approval, frozen for audit.
 This file changes only at gates: new spec theorems and definition guards at a statement gate,
 uncommented axiom guards at a proof gate.
 
-Status: the finite part (F0) is at its statement gate. Its theorems are stated and not yet proved.
+Status: the finite part (F0) is at its proof gate. Its theorems are proved.
 -/
 
 set_option linter.style.longLine false
@@ -546,12 +546,10 @@ theorem spec_mem_iff_forall_dirichletCharacter {D : ℕ} [NeZero D] (H : Subgrou
     v ∈ H ↔ ∀ χ : DirichletCharacter ℂ D, (∀ u ∈ H, χ (u : ZMod D) = 1) → χ (v : ZMod D) = 1 :=
   mem_iff_forall_dirichletCharacter H v
 
-/-! ## Axiom guards (F0; to be enabled at the F0 proof gate)
+/-! ## Axiom guards (F0)
 
-Each guard expects exactly the standard axioms. If a proof turns out to use fewer, the expected
-message is adjusted when the guard is enabled. -/
+Each guard expects exactly the standard axioms it uses. -/
 
-/-
 /-- info: 'Nat.digit_pow_mul_mod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nat.digit_pow_mul_mod
@@ -692,11 +690,19 @@ message is adjusted when the guard is enabled. -/
 #guard_msgs in
 #print axioms StickelbergerFactorization.val_traceGaussSum
 
-/-- info: 'LocalConstants.StickelbergerFactorization.val_traceGaussSum_eq_sum_fract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/--
+info: 'LocalConstants.StickelbergerFactorization.val_traceGaussSum_eq_sum_fract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
 #guard_msgs in
 #print axioms StickelbergerFactorization.val_traceGaussSum_eq_sum_fract
 
-/-- info: 'LocalConstants.StickelbergerFactorization.multiplicity_traceGaussSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/--
+info: 'LocalConstants.StickelbergerFactorization.multiplicity_traceGaussSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
 #guard_msgs in
 #print axioms StickelbergerFactorization.multiplicity_traceGaussSum
 
@@ -716,7 +722,11 @@ message is adjusted when the guard is enabled. -/
 #guard_msgs in
 #print axioms LFunction_zero_eq_neg_bernoulliOne
 
-/-- info: 'LocalConstants.OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/--
+info: 'LocalConstants.OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
 #guard_msgs in
 #print axioms OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff
 
@@ -751,7 +761,6 @@ message is adjusted when the guard is enabled. -/
 /-- info: 'LocalConstants.mem_iff_forall_dirichletCharacter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms mem_iff_forall_dirichletCharacter
--/
 
 /-! ## Non-vacuity
 

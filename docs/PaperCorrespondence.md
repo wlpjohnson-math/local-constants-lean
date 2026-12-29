@@ -37,36 +37,36 @@ Lean names are in the namespace `LocalConstants`, except those starting with `Na
 
 | Source result | Used by | Status | Lean |
 |---|---|---|---|
-| Gauss sum `G_ψ(ρ) = ∑ ρ(x) ψ(Tr x)` | I §1.1; II §1; III §1; LO §1 | Definition | `traceGaussSum`, `traceLift`; `traceGaussSum_eq_sum_units` (statement only) |
-| Norm lift `η ∘ N` | I §1.1; II (2.1) | Definition | `normLift`; `normLift_normLift` (statement only) |
-| Transitivity of the trace in Gauss sums | I Lemma 8; III Theorem C | Statement only | `traceGaussSum_traceLift` |
-| Every nontrivial `ψ` is `ψ₀(c ·)` for a unique `c` | I §1.1; LO §2 | Statement only | `existsUnique_eq_mulShift_traceChar` |
-| Galois action on Gauss sums | I Lemma 2.2(a); II Lemma 2.2(a); III Lemma 2.1(c); LO Lemma 2.1(b) | Statement only | `map_traceGaussSum`, `map_traceGaussSum_eq_pow`, `StickelbergerData.exists_ringEquiv_pow` |
-| `G_ψ(ρ^q) = G_ψ(ρ)`, `G_{ψ₀}(ρ^p) = G_{ψ₀}(ρ)` | I Lemma 2.2(b); II Lemma 2.2(b); III Lemma 2.1(b); LO Lemma 2.1(b) | Statement only | `traceGaussSum_pow_card`, `traceGaussSum_traceChar_pow` |
-| Scaling `G_{ψ(c ·)}(ρ) = ρ(c)⁻¹ G_ψ(ρ)` | I Lemma 2.2(c); II Lemma 2.2(c); III Lemma 2.1(a); LO Lemma 2.1(a) | Statement only | `traceGaussSum_mulShift` |
-| Absolute value; `G_ψ(1) = -1` | I Lemma 2.2(d); II Lemma 2.2(d); III Lemma 2.1(d); LO Lemma 2.1(c) | Statement only | `traceGaussSum_mul_conj`, `traceGaussSum_one` |
-| Hasse–Davenport lifting relation | I Proposition 5.5, Lemma 8; II Lemma 2.2(e); III Theorem C | Statement only | `neg_traceGaussSum_normLift` |
-| Hasse–Davenport product formula | II Lemma 2.2(e); III Theorem C | Assumed | `HasseDavenportProduct`; `HasseDavenportProduct.prod_traceGaussSum` (statement only) |
-| Pure Gauss sums, subfield of index two | I Lemma 8.1; II Proposition 7.1; III Lemma 3.1 | Statement only | `traceGaussSum_of_finrank_eq_two`, `traceGaussSum_of_finrank_eq_two_of_charTwo`, `traceGaussSum_of_finrank_eq_two_of_odd` |
-| Stickelberger's evaluation, semiprimitive case | the general form of the previous row | Statement only | `traceGaussSum_semiprimitive` |
-| Teichmüller character `ω`, prime `𝔓`, valuation `v_𝔓(p) = 1` | I §2.1; II §2.1; III §2.3; LO §2 | Definition | `StickelbergerData`, `StickelbergerData.val`; existence `StickelbergerData.exists_of_isPrime` (statement only) |
-| `ω` generates the character group | I §2.1 | Statement only | `StickelbergerData.orderOf_ω`, `StickelbergerData.exists_eq_zpow_neg` |
-| Stickelberger's theorem, `v_𝔓(G(ω^{-a})) = s_p([a]_M)/(p-1)` | I Lemma 2.1, (11.1); II Lemma 2.1; III Theorem 2.3; LO Lemma 2.2 | Assumed for `ψ₀`; the rest statement only | `StickelbergerFactorization`; `.val_traceGaussSum` (every `ψ`), `.val_traceGaussSum_eq_sum_fract`, `.multiplicity_traceGaussSum` |
-| Primes above `p`; ideals determined by valuations | I Lemma 2.4(b), proof; II Lemma 2.4(b); LO Lemma 2.2, proof | Statement only | `StickelbergerData.exists_eq_comap`, `StickelbergerData.span_singleton_eq_iff_val` |
+| Gauss sum `G_ψ(ρ) = ∑ ρ(x) ψ(Tr x)` | I §1.1; II §1; III §1; LO §1 | Definition | `traceGaussSum`, `traceLift`; `traceGaussSum_eq_sum_units` (proved) |
+| Norm lift `η ∘ N` | I §1.1; II (2.1) | Definition | `normLift`; `normLift_normLift` (proved) |
+| Transitivity of the trace in Gauss sums | I Lemma 8; III Theorem C | Proved | `traceGaussSum_traceLift` |
+| Every nontrivial `ψ` is `ψ₀(c ·)` for a unique `c` | I §1.1; LO §2 | Proved | `existsUnique_eq_mulShift_traceChar` |
+| Galois action on Gauss sums | I Lemma 2.2(a); II Lemma 2.2(a); III Lemma 2.1(c); LO Lemma 2.1(b) | Proved | `map_traceGaussSum`, `map_traceGaussSum_eq_pow`, `StickelbergerData.exists_ringEquiv_pow` |
+| `G_ψ(ρ^q) = G_ψ(ρ)`, `G_{ψ₀}(ρ^p) = G_{ψ₀}(ρ)` | I Lemma 2.2(b); II Lemma 2.2(b); III Lemma 2.1(b); LO Lemma 2.1(b) | Proved | `traceGaussSum_pow_card`, `traceGaussSum_traceChar_pow` |
+| Scaling `G_{ψ(c ·)}(ρ) = ρ(c)⁻¹ G_ψ(ρ)` | I Lemma 2.2(c); II Lemma 2.2(c); III Lemma 2.1(a); LO Lemma 2.1(a) | Proved | `traceGaussSum_mulShift` |
+| Absolute value; `G_ψ(1) = -1` | I Lemma 2.2(d); II Lemma 2.2(d); III Lemma 2.1(d); LO Lemma 2.1(c) | Proved | `traceGaussSum_mul_conj`, `traceGaussSum_one` |
+| Hasse–Davenport lifting relation | I Proposition 5.5, Lemma 8; II Lemma 2.2(e); III Theorem C | Proved | `neg_traceGaussSum_normLift` |
+| Hasse–Davenport product formula | II Lemma 2.2(e); III Theorem C | Assumed | `HasseDavenportProduct`; `HasseDavenportProduct.prod_traceGaussSum` (proved) |
+| Pure Gauss sums, subfield of index two | I Lemma 8.1; II Proposition 7.1; III Lemma 3.1 | Proved | `traceGaussSum_of_finrank_eq_two`, `traceGaussSum_of_finrank_eq_two_of_charTwo`, `traceGaussSum_of_finrank_eq_two_of_odd` |
+| Stickelberger's evaluation, semiprimitive case | the general form of the previous row | Proved | `traceGaussSum_semiprimitive` |
+| Teichmüller character `ω`, prime `𝔓`, valuation `v_𝔓(p) = 1` | I §2.1; II §2.1; III §2.3; LO §2 | Definition | `StickelbergerData`, `StickelbergerData.val`; existence `StickelbergerData.exists_of_isPrime` (proved) |
+| `ω` generates the character group | I §2.1 | Proved | `StickelbergerData.orderOf_ω`, `StickelbergerData.exists_eq_zpow_neg` |
+| Stickelberger's theorem, `v_𝔓(G(ω^{-a})) = s_p([a]_M)/(p-1)` | I Lemma 2.1, (11.1); II Lemma 2.1; III Theorem 2.3; LO Lemma 2.2 | Assumed for `ψ₀`; the rest proved | `StickelbergerFactorization`; `.val_traceGaussSum` (every `ψ`), `.val_traceGaussSum_eq_sum_fract`, `.multiplicity_traceGaussSum` |
+| Primes above `p`; ideals determined by valuations | I Lemma 2.4(b), proof; II Lemma 2.4(b); LO Lemma 2.2, proof | Proved | `StickelbergerData.exists_eq_comap`, `StickelbergerData.span_singleton_eq_iff_val` |
 | Stickelberger's congruence | II Proposition 2.5(b) | Assumed | `StickelbergerCongruence` |
-| Cyclic shift of digits; digit sum as a sum of fractional parts | I Lemma 2.1, second equality, Lemma 2.5(a); III Lemma 2.2(a),(b) | Statement only | `Nat.digit_pow_mul_mod`, `Nat.sub_one_mul_sum_pow_mul_mod`, `sum_fract_pow_mul_div`, `residueDigitSum_mul_left` |
-| Complement formula | I Remark 11.2; II Lemma 2.7(a); III Lemma 2.2(b); LO Lemma 2.3(a) | Statement only | `residueDigitSum_add_neg` |
-| `s_p(x) ≡ x` modulo `p - 1` | I Lemma 2.4(c); II Lemma 2.4(c) | Statement only | `residueDigitSum_modEq` |
-| Adding one; blocks of digits | I §11.3, (F1), and inside (F4) | Statement only | `Nat.sum_digits_succ_add`, `Nat.sum_digits_add_pow_mul` |
-| Hermite's identity, distribution relation | I Lemma 2.5(c), proof; II Lemma 2.7(b); III Lemma 2.2(c); LO Lemma 2.3(b) | Statement only | `Int.sum_fract_add_div`, `Int.sum_fract_sub_half_add_div` |
-| `B_{1,λ} = C⁻¹ ∑ λ(v) v` | I §2.3; II §2.4; III §2.5; LO §2.3 | Definition | `bernoulliOne`; `bernoulliOne_eq_sum_units`, `bernoulliOne_eq_zero_of_even` (statement only) |
+| Cyclic shift of digits; digit sum as a sum of fractional parts | I Lemma 2.1, second equality, Lemma 2.5(a); III Lemma 2.2(a),(b) | Proved | `Nat.digit_pow_mul_mod`, `Nat.sub_one_mul_sum_pow_mul_mod`, `sum_fract_pow_mul_div`, `residueDigitSum_mul_left` |
+| Complement formula | I Remark 11.2; II Lemma 2.7(a); III Lemma 2.2(b); LO Lemma 2.3(a) | Proved | `residueDigitSum_add_neg` |
+| `s_p(x) ≡ x` modulo `p - 1` | I Lemma 2.4(c); II Lemma 2.4(c) | Proved | `residueDigitSum_modEq` |
+| Adding one; blocks of digits | I §11.3, (F1), and inside (F4) | Proved | `Nat.sum_digits_succ_add`, `Nat.sum_digits_add_pow_mul` |
+| Hermite's identity, distribution relation | I Lemma 2.5(c), proof; II Lemma 2.7(b); III Lemma 2.2(c); LO Lemma 2.3(b) | Proved | `Int.sum_fract_add_div`, `Int.sum_fract_sub_half_add_div` |
+| `B_{1,λ} = C⁻¹ ∑ λ(v) v` | I §2.3; II §2.4; III §2.5; LO §2.3 | Definition | `bernoulliOne`; `bernoulliOne_eq_sum_units`, `bernoulliOne_eq_zero_of_even` (proved) |
 | `B_{1,λ} ≠ 0` for odd primitive `λ` | I Lemma 2.7; II Lemma 2.8; III Lemma 2.5; LO Lemma 2.4 | Assumed | `OddBernoulliNonvanishing` |
-| `L(0, λ) = -B_{1,λ}` | the proof of the previous row | Statement only | `LFunction_zero_eq_neg_bernoulliOne` |
-| Euler factors at omitted primes | II Lemma 2.8, proof; III Lemma 2.5; LO Lemma 2.4, proof | Statement only | `bernoulliOne_eq_mul_prod`, `OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff` |
-| Local components of a character | I §1.9 | Definition | `crtComponent`; `prod_changeLevel_crtComponent`, `crtComponent_prod_changeLevel`, `conductor_eq_prod_conductor_crtComponent`, `apply_neg_one_eq_prod_crtComponent` (statement only) |
-| Fourier coefficients on `(ℤ/D)ˣ` | I §2.3; LO §2 | Definition | `unitFourierCoeff`; `eq_sum_unitFourierCoeff`, `unitFourierCoeff_mul_left` (statement only) |
-| Orthogonality | I Lemma 2.11; II Lemma 2.10 | Statement only | `conductor_dvd_of_unitFourierCoeff_ne_zero` |
-| A subgroup is the intersection of kernels of characters | I Proposition 7.2, proof | Statement only | `mem_iff_forall_dirichletCharacter` |
+| `L(0, λ) = -B_{1,λ}` | the proof of the previous row | Proved | `LFunction_zero_eq_neg_bernoulliOne` |
+| Euler factors at omitted primes | II Lemma 2.8, proof; III Lemma 2.5; LO Lemma 2.4, proof | Proved | `bernoulliOne_eq_mul_prod`, `OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff` |
+| Local components of a character | I §1.9 | Definition | `crtComponent`; `prod_changeLevel_crtComponent`, `crtComponent_prod_changeLevel`, `conductor_eq_prod_conductor_crtComponent`, `apply_neg_one_eq_prod_crtComponent` (proved) |
+| Fourier coefficients on `(ℤ/D)ˣ` | I §2.3; LO §2 | Definition | `unitFourierCoeff`; `eq_sum_unitFourierCoeff`, `unitFourierCoeff_mul_left` (proved) |
+| Orthogonality | I Lemma 2.11; II Lemma 2.10 | Proved | `conductor_dvd_of_unitFourierCoeff_ne_zero` |
+| A subgroup is the intersection of kernels of characters | I Proposition 7.2, proof | Proved | `mem_iff_forall_dirichletCharacter` |
 
 ## Assumption packages
 

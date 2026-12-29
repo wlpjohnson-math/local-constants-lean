@@ -15,11 +15,16 @@ the landing page, see the [README](../README.md).
 ## What a successful build certifies
 
 [`LocalConstants/Spec.lean`](../LocalConstants/Spec.lean) is imported by the root module
-`LocalConstants.lean`, so a successful `lake build` also checks everything in it. The finite part is
-at its statement gate: `Spec.lean` pins its definitions and restates its theorems, whose proofs are
-still `sorry`. A build therefore certifies the form of the statements, but no mathematical result.
+`LocalConstants.lean`, so a successful `lake build` also checks everything in it. For the finite
+part, a build certifies that:
 
-To be completed: the statements, definition guards and axiom guards that a build checks.
+- the project's theorems prove the statements restated in `Spec.lean`, as written there;
+- the definitions match their pinned forms;
+- every theorem guarded in `Spec.lean` uses no axioms beyond `propext`, `Classical.choice` and
+  `Quot.sound`; in particular none depends on `sorry`.
+
+Theorems that take an assumption package as an argument are proved relative to that package; the
+package's fields are transcriptions of published theorems and are not themselves proved here.
 
 A build does **not** certify:
 
