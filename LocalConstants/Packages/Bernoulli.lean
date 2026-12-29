@@ -2,6 +2,8 @@ module
 
 public import LocalConstants.Finite.Bernoulli
 
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+
 /-!
 # Assumption package (temporary): nonvanishing of odd generalized Bernoulli numbers
 
@@ -30,7 +32,16 @@ structure OddBernoulliNonvanishing : Prop where
 /-- The package `OddBernoulliNonvanishing` holds: `B_{1,χ} ≠ 0` for every odd primitive Dirichlet
 character `χ`, of any modulus `C ≥ 1`. -/
 theorem oddBernoulliNonvanishing : OddBernoulliNonvanishing := by
-  sorry
+  refine ⟨fun χ hprim hodd h ↦ ?_⟩
+  have h1 : χ ≠ 1 := by
+    rintro rfl
+    rw [DirichletCharacter.Odd, MulChar.one_apply (isUnit_one.neg)] at hodd
+    norm_num at hodd
+  have h0 : DirichletCharacter.LFunction χ 0 = 0 := by
+    rw [LFunction_zero_eq_neg_bernoulliOne h1, h, neg_zero]
+  rw [DirichletCharacter.LFunction_eq_zero_iff_of_re_nonpos hprim (by simp),
+    hodd.gammaFactor_def, zero_add] at h0
+  exact Complex.Gammaℝ_ne_zero_of_re_pos (by simp) h0.1
 
 /-- For an odd Dirichlet character `χ` modulo `C`, primitive or not, `B_{1,χ} ≠ 0` if and only if
 `χ₀(ℓ) ≠ 1` for every prime `ℓ ∣ C` not dividing the conductor of `χ`, where `χ₀` is the primitive

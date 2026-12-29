@@ -61,7 +61,7 @@ Lean names are in the namespace `LocalConstants`, except those starting with `Na
 | Adding one; blocks of digits | I §11.3, (F1), and inside (F4) | Proved | `Nat.sum_digits_succ_add`, `Nat.sum_digits_add_pow_mul` |
 | Hermite's identity, distribution relation | I Lemma 2.5(c), proof; II Lemma 2.7(b); III Lemma 2.2(c); LO Lemma 2.3(b) | Proved | `Int.sum_fract_add_div`, `Int.sum_fract_sub_half_add_div` |
 | `B_{1,λ} = C⁻¹ ∑ λ(v) v` | I §2.3; II §2.4; III §2.5; LO §2.3 | Definition | `bernoulliOne`; `bernoulliOne_eq_sum_units`, `bernoulliOne_eq_zero_of_even` (proved) |
-| `B_{1,λ} ≠ 0` for odd primitive `λ` | I Lemma 2.7; II Lemma 2.8; III Lemma 2.5; LO Lemma 2.4 | Assumed; discharge: statement only | `OddBernoulliNonvanishing`; `oddBernoulliNonvanishing` |
+| `B_{1,λ} ≠ 0` for odd primitive `λ` | I Lemma 2.7; II Lemma 2.8; III Lemma 2.5; LO Lemma 2.4 | Assumed; discharge: proved | `OddBernoulliNonvanishing`; `oddBernoulliNonvanishing` |
 | `L(0, λ) = -B_{1,λ}` | the proof of the previous row | Proved | `LFunction_zero_eq_neg_bernoulliOne` |
 | Euler factors at omitted primes | II Lemma 2.8, proof; III Lemma 2.5; LO Lemma 2.4, proof | Proved | `bernoulliOne_eq_mul_prod`, `OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff` |
 | Local components of a character | I §1.9 | Definition | `crtComponent`; `prod_changeLevel_crtComponent`, `crtComponent_prod_changeLevel`, `conductor_eq_prod_conductor_crtComponent`, `apply_neg_one_eq_prod_crtComponent` (proved) |
@@ -73,26 +73,26 @@ Lean names are in the namespace `LocalConstants`, except those starting with `Na
 
 | Source result | Used by | Status | Lean |
 |---|---|---|---|
-| Normalized valuation `v_K`; `𝒪_K`, `𝔭_K^m` | DB §2.1 | Definition | `normalizedValuation`, `primeZPow`; `zero_le_normalizedValuation_iff`, `mem_maximalIdeal_pow_iff`, `exists_normalizedValuation_eq`, `eq_normalizedValuation` (statement only) |
-| Unit filtration `U_K^m` | DB §2.1 | Definition | `unitFiltration`; `mem_unitFiltration_zero`, `mem_unitFiltration_of_pos` (proved); `relIndex_unitFiltration`, `relIndex_unitFiltration_zero` (statement only) |
-| `U_K = μ_{q-1}(K) × U_K^1`, `K^× = ϖ^ℤ × U_K`; reduction injective on `μ_n`, `p ∤ n` | DB §2.1, (3.1), beginning of §3 | Statement only | `existsUnique_eq_zpow_mul_rootsOfUnity_mul`, `eq_one_of_pow_eq_one_of_mem_unitFiltration` |
-| `e(L/K)`; tame extensions | DB §2.1 | Definition | `ramificationIdx`, `IsTame`; `ramificationIdx_pos`, `normalizedValuation_algebraMap`, `exists_card_residueField_eq_pow`, `ramificationIdx_mul_ramificationIdx`, `isTame_iff_of_tower` (statement only) |
-| Finite extensions of local fields are local fields; Galois invariance of `v_L`; composita of tame extensions | DB §2.1, (3.2), Proposition 3.4, proof | Statement only | `exists_isNonarchimedeanLocalField`, `normalizedValuation_algEquiv`, `IsTame.of_sup_eq_top` |
-| Tame traces and norms | DB Lemma 2.1, (2.1) | Statement only | `IsTame.map_trace_primeZPow`, `exists_norm_one_add_eq`, `map_norm_unitFiltration_le` |
-| Conductor exponent `a(χ)`; `d(χ) = max(a(χ) - 1, 0)` | DB §2.2 | Definition | `IsSmooth`, `conductorExponent`, `depth`; `isSmooth_iff_continuous`, `IsSmooth.mul`, `IsSmooth.inv`, `conductorExponent_le_iff`, `conductorExponent_inv`, `conductorExponent_mul_le` (statement only) |
-| Depth of a product of characters of different depths | DB Lemma 2.2 (D2), characters only | Statement only | `conductorExponent_mul_of_ne` |
-| Level of an additive character | DB §2.3 | Definition | `HasLevel`, `level`; `HasLevel.level_eq`, `exists_hasLevel_iff`, `exists_hasLevel_one`, `HasLevel.mulShift` (statement only) |
-| `ψ_K` has level one for `K/F` tame | DB §2.3, before (2.3) | Statement only | `IsTame.hasLevel_traceLift` |
-| Tate's formula, as a definition | DB (ε2) | Definition | `unitQuotientSum`, `tateGaussSum`, `tateEpsilon`; `unitQuotientSum_eq_sum`, `tateEpsilon_eq_tateGaussSum`, `tateEpsilon_of_conductorExponent_eq_zero`, `tateEpsilon_ne_zero`, `norm_tateEpsilon` (statement only) |
-| Change of additive character, `s = 1/2`, characters only | DB (ε4) | Statement only | `tateEpsilon_mulShift` |
-| Leading elements | DB §2.3, before Proposition 2.5 | Definition | `IsLeadingElement`; `exists_isLeadingElement`, `IsLeadingElement.normalizedValuation_eq`, `IsLeadingElement.isLeadingElement_iff`, `exists_character_of_isLeadingElement` (statement only) |
-| Stationary phase | DB Proposition 2.5(i) | Statement only | `tateEpsilon_eq_unitQuotientSum` |
-| Deligne's twisting formula for characters | DB Proposition 2.5(ii) | Statement only | `conductorExponent_mul_of_le_half`, `IsLeadingElement.mul_of_le_half`, `tateEpsilon_mul_of_le_half` |
-| Leading elements under tame norms | DB Lemma 2.6(i) | Statement only | `normPullback` (definition); `IsSmooth.normPullback`, `IsTame.depth_normPullback`, `normPullback_apply_eq`, `IsTame.isLeadingElement_normPullback` |
-| `θ_L` trivial on `U_L^1` if `a(θ) ≤ 1` | DB Lemma 2.6(ii) | Statement only | `normPullback_apply_eq_one` |
-| `E = F(t)`, `t^n = ϖ` | DB beginning of §3, (3.1) | Statement only | `irreducible_X_pow_sub_C_of_normalizedValuation_eq_one`, `finrank_eq_of_pow_eq_uniformizer`, `ramificationIdx_eq_of_pow_eq_uniformizer`, `card_residueField_eq_of_pow_eq_uniformizer`, `normalizedValuation_eq_one_of_pow_eq_uniformizer`, `isTame_iff_of_pow_eq_uniformizer`, `isGalois_and_exists_generator_of_pow_eq_uniformizer`, `map_algebraMap_unitFiltration_le` |
-| `Tr(t^{-1}) = Tr(t^{-2}) = 0` | DB Proposition 4.2(ii), proof | Statement only | `trace_zpow_eq_zero_of_pow_eq_uniformizer` |
-| Characters with prescribed values | DB Construction 3.1(a),(b) | Statement only | `exists_character_of_isLeadingElement`, `existsUnique_character_extension` |
+| Normalized valuation `v_K`; `𝒪_K`, `𝔭_K^m` | DB §2.1 | Definition | `normalizedValuation`, `primeZPow`; `zero_le_normalizedValuation_iff`, `mem_maximalIdeal_pow_iff`, `exists_normalizedValuation_eq`, `eq_normalizedValuation` (proved) |
+| Unit filtration `U_K^m` | DB §2.1 | Definition | `unitFiltration`; `mem_unitFiltration_zero`, `mem_unitFiltration_of_pos` (proved); `relIndex_unitFiltration`, `relIndex_unitFiltration_zero` (proved) |
+| `U_K = μ_{q-1}(K) × U_K^1`, `K^× = ϖ^ℤ × U_K`; reduction injective on `μ_n`, `p ∤ n` | DB §2.1, (3.1), beginning of §3 | Proved | `existsUnique_eq_zpow_mul_rootsOfUnity_mul`, `eq_one_of_pow_eq_one_of_mem_unitFiltration` |
+| `e(L/K)`; tame extensions | DB §2.1 | Definition | `ramificationIdx`, `IsTame`; `ramificationIdx_pos`, `normalizedValuation_algebraMap`, `exists_card_residueField_eq_pow`, `ramificationIdx_mul_ramificationIdx`, `isTame_iff_of_tower` (proved) |
+| Finite extensions of local fields are local fields; Galois invariance of `v_L`; composita of tame extensions | DB §2.1, (3.2), Proposition 3.4, proof | Proved | `exists_isNonarchimedeanLocalField`, `normalizedValuation_algEquiv`, `IsTame.of_sup_eq_top` |
+| Tame traces and norms | DB Lemma 2.1, (2.1) | Proved | `IsTame.map_trace_primeZPow`, `exists_norm_one_add_eq`, `map_norm_unitFiltration_le` |
+| Conductor exponent `a(χ)`; `d(χ) = max(a(χ) - 1, 0)` | DB §2.2 | Definition | `IsSmooth`, `conductorExponent`, `depth`; `isSmooth_iff_continuous`, `IsSmooth.mul`, `IsSmooth.inv`, `conductorExponent_le_iff`, `conductorExponent_inv`, `conductorExponent_mul_le` (proved) |
+| Depth of a product of characters of different depths | DB Lemma 2.2 (D2), characters only | Proved | `conductorExponent_mul_of_ne` |
+| Level of an additive character | DB §2.3 | Definition | `HasLevel`, `level`; `HasLevel.level_eq`, `exists_hasLevel_iff`, `exists_hasLevel_one`, `HasLevel.mulShift` (proved) |
+| `ψ_K` has level one for `K/F` tame | DB §2.3, before (2.3) | Proved | `IsTame.hasLevel_traceLift` |
+| Tate's formula, as a definition | DB (ε2) | Definition | `unitQuotientSum`, `tateGaussSum`, `tateEpsilon`; `unitQuotientSum_eq_sum`, `tateEpsilon_eq_tateGaussSum`, `tateEpsilon_of_conductorExponent_eq_zero`, `tateEpsilon_ne_zero`, `norm_tateEpsilon` (proved) |
+| Change of additive character, `s = 1/2`, characters only | DB (ε4) | Proved | `tateEpsilon_mulShift` |
+| Leading elements | DB §2.3, before Proposition 2.5 | Definition | `IsLeadingElement`; `exists_isLeadingElement`, `IsLeadingElement.normalizedValuation_eq`, `IsLeadingElement.isLeadingElement_iff`, `exists_character_of_isLeadingElement` (proved) |
+| Stationary phase | DB Proposition 2.5(i) | Proved | `tateEpsilon_eq_unitQuotientSum` |
+| Deligne's twisting formula for characters | DB Proposition 2.5(ii) | Proved | `conductorExponent_mul_of_le_half`, `IsLeadingElement.mul_of_le_half`, `tateEpsilon_mul_of_le_half` |
+| Leading elements under tame norms | DB Lemma 2.6(i) | Proved | `normPullback` (definition); `IsSmooth.normPullback`, `IsTame.depth_normPullback`, `normPullback_apply_eq`, `IsTame.isLeadingElement_normPullback` |
+| `θ_L` trivial on `U_L^1` if `a(θ) ≤ 1` | DB Lemma 2.6(ii) | Proved | `normPullback_apply_eq_one` |
+| `E = F(t)`, `t^n = ϖ` | DB beginning of §3, (3.1) | Proved | `irreducible_X_pow_sub_C_of_normalizedValuation_eq_one`, `finrank_eq_of_pow_eq_uniformizer`, `ramificationIdx_eq_of_pow_eq_uniformizer`, `card_residueField_eq_of_pow_eq_uniformizer`, `normalizedValuation_eq_one_of_pow_eq_uniformizer`, `isTame_iff_of_pow_eq_uniformizer`, `isGalois_and_exists_generator_of_pow_eq_uniformizer`, `map_algebraMap_unitFiltration_le` |
+| `Tr(t^{-1}) = Tr(t^{-2}) = 0` | DB Proposition 4.2(ii), proof | Proved | `trace_zpow_eq_zero_of_pow_eq_uniformizer` |
+| Characters with prescribed values | DB Construction 3.1(a),(b) | Proved | `exists_character_of_isLeadingElement`, `existsUnique_character_extension` |
 | Statements about representations of `W_F` | DB Lemmas 2.2 (D1), (D3), 2.3, 2.4, 2.7, 2.8; (ε1), (ε5) | Not formalized | |
 | Dependence on `s` | DB (ε3), (2.3) | Not formalized | |
 

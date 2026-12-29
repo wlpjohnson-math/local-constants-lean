@@ -1287,269 +1287,269 @@ info: 'LocalConstants.OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff' depends
 
 To be enabled at the proof gate of the local part. -/
 
--- /-- info: 'LocalConstants.oddBernoulliNonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms oddBernoulliNonvanishing
+/-- info: 'LocalConstants.oddBernoulliNonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms oddBernoulliNonvanishing
 
--- /-- info: 'LocalConstants.mem_unitFiltration_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms mem_unitFiltration_zero
+/-- info: 'LocalConstants.mem_unitFiltration_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms mem_unitFiltration_zero
 
--- /-- info: 'LocalConstants.mem_unitFiltration_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms mem_unitFiltration_of_pos
+/-- info: 'LocalConstants.mem_unitFiltration_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms mem_unitFiltration_of_pos
 
--- /-- info: 'LocalConstants.zero_le_normalizedValuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms zero_le_normalizedValuation_iff
+/-- info: 'LocalConstants.zero_le_normalizedValuation_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms zero_le_normalizedValuation_iff
 
--- /-- info: 'LocalConstants.mem_maximalIdeal_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms mem_maximalIdeal_pow_iff
+/-- info: 'LocalConstants.mem_maximalIdeal_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms mem_maximalIdeal_pow_iff
 
--- /-- info: 'LocalConstants.exists_normalizedValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_normalizedValuation_eq
+/-- info: 'LocalConstants.exists_normalizedValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_normalizedValuation_eq
 
--- /-- info: 'LocalConstants.eq_normalizedValuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms eq_normalizedValuation
+/-- info: 'LocalConstants.eq_normalizedValuation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms eq_normalizedValuation
 
--- /-- info: 'LocalConstants.relIndex_unitFiltration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms relIndex_unitFiltration
+/-- info: 'LocalConstants.relIndex_unitFiltration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms relIndex_unitFiltration
 
--- /-- info: 'LocalConstants.relIndex_unitFiltration_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms relIndex_unitFiltration_zero
+/-- info: 'LocalConstants.relIndex_unitFiltration_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms relIndex_unitFiltration_zero
 
--- /-- info: 'LocalConstants.existsUnique_eq_zpow_mul_rootsOfUnity_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms existsUnique_eq_zpow_mul_rootsOfUnity_mul
+/-- info: 'LocalConstants.existsUnique_eq_zpow_mul_rootsOfUnity_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms existsUnique_eq_zpow_mul_rootsOfUnity_mul
 
--- /-- info: 'LocalConstants.eq_one_of_pow_eq_one_of_mem_unitFiltration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms eq_one_of_pow_eq_one_of_mem_unitFiltration
+/-- info: 'LocalConstants.eq_one_of_pow_eq_one_of_mem_unitFiltration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms eq_one_of_pow_eq_one_of_mem_unitFiltration
 
--- /-- info: 'LocalConstants.exists_isNonarchimedeanLocalField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_isNonarchimedeanLocalField
+/-- info: 'LocalConstants.exists_isNonarchimedeanLocalField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_isNonarchimedeanLocalField
 
--- /-- info: 'LocalConstants.ramificationIdx_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms ramificationIdx_pos
+/-- info: 'LocalConstants.ramificationIdx_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ramificationIdx_pos
 
--- /-- info: 'LocalConstants.normalizedValuation_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms normalizedValuation_algebraMap
+/-- info: 'LocalConstants.normalizedValuation_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms normalizedValuation_algebraMap
 
--- /-- info: 'LocalConstants.exists_card_residueField_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_card_residueField_eq_pow
+/-- info: 'LocalConstants.exists_card_residueField_eq_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_card_residueField_eq_pow
 
--- /-- info: 'LocalConstants.normalizedValuation_algEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms normalizedValuation_algEquiv
+/-- info: 'LocalConstants.normalizedValuation_algEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms normalizedValuation_algEquiv
 
--- /-- info: 'LocalConstants.map_algebraMap_unitFiltration_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms map_algebraMap_unitFiltration_le
+/-- info: 'LocalConstants.map_algebraMap_unitFiltration_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms map_algebraMap_unitFiltration_le
 
--- /-- info: 'LocalConstants.IsTame.map_trace_primeZPow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsTame.map_trace_primeZPow
+/-- info: 'LocalConstants.IsTame.map_trace_primeZPow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsTame.map_trace_primeZPow
 
--- /-- info: 'LocalConstants.exists_norm_one_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_norm_one_add_eq
+/-- info: 'LocalConstants.exists_norm_one_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_norm_one_add_eq
 
--- /-- info: 'LocalConstants.map_norm_unitFiltration_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms map_norm_unitFiltration_le
+/-- info: 'LocalConstants.map_norm_unitFiltration_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms map_norm_unitFiltration_le
 
--- /-- info: 'LocalConstants.ramificationIdx_mul_ramificationIdx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms ramificationIdx_mul_ramificationIdx
+/-- info: 'LocalConstants.ramificationIdx_mul_ramificationIdx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ramificationIdx_mul_ramificationIdx
 
--- /-- info: 'LocalConstants.isTame_iff_of_tower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms isTame_iff_of_tower
+/-- info: 'LocalConstants.isTame_iff_of_tower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms isTame_iff_of_tower
 
--- /-- info: 'LocalConstants.IsTame.of_sup_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsTame.of_sup_eq_top
+/-- info: 'LocalConstants.IsTame.of_sup_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsTame.of_sup_eq_top
 
--- /--
--- info: 'LocalConstants.irreducible_X_pow_sub_C_of_normalizedValuation_eq_one' depends on axioms: [propext,
---  Classical.choice,
---  Quot.sound]
--- -/
--- #guard_msgs in
--- #print axioms irreducible_X_pow_sub_C_of_normalizedValuation_eq_one
+/--
+info: 'LocalConstants.irreducible_X_pow_sub_C_of_normalizedValuation_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms irreducible_X_pow_sub_C_of_normalizedValuation_eq_one
 
--- /-- info: 'LocalConstants.finrank_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms finrank_eq_of_pow_eq_uniformizer
+/-- info: 'LocalConstants.finrank_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms finrank_eq_of_pow_eq_uniformizer
 
--- /-- info: 'LocalConstants.ramificationIdx_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms ramificationIdx_eq_of_pow_eq_uniformizer
+/-- info: 'LocalConstants.ramificationIdx_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ramificationIdx_eq_of_pow_eq_uniformizer
 
--- /-- info: 'LocalConstants.card_residueField_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms card_residueField_eq_of_pow_eq_uniformizer
+/-- info: 'LocalConstants.card_residueField_eq_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms card_residueField_eq_of_pow_eq_uniformizer
 
--- /--
--- info: 'LocalConstants.normalizedValuation_eq_one_of_pow_eq_uniformizer' depends on axioms: [propext,
---  Classical.choice,
---  Quot.sound]
--- -/
--- #guard_msgs in
--- #print axioms normalizedValuation_eq_one_of_pow_eq_uniformizer
+/--
+info: 'LocalConstants.normalizedValuation_eq_one_of_pow_eq_uniformizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms normalizedValuation_eq_one_of_pow_eq_uniformizer
 
--- /-- info: 'LocalConstants.isTame_iff_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms isTame_iff_of_pow_eq_uniformizer
+/-- info: 'LocalConstants.isTame_iff_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms isTame_iff_of_pow_eq_uniformizer
 
--- /--
--- info: 'LocalConstants.isGalois_and_exists_generator_of_pow_eq_uniformizer' depends on axioms: [propext,
---  Classical.choice,
---  Quot.sound]
--- -/
--- #guard_msgs in
--- #print axioms isGalois_and_exists_generator_of_pow_eq_uniformizer
+/--
+info: 'LocalConstants.isGalois_and_exists_generator_of_pow_eq_uniformizer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms isGalois_and_exists_generator_of_pow_eq_uniformizer
 
--- /-- info: 'LocalConstants.trace_zpow_eq_zero_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms trace_zpow_eq_zero_of_pow_eq_uniformizer
+/-- info: 'LocalConstants.trace_zpow_eq_zero_of_pow_eq_uniformizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms trace_zpow_eq_zero_of_pow_eq_uniformizer
 
--- /-- info: 'LocalConstants.isSmooth_iff_continuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms isSmooth_iff_continuous
+/-- info: 'LocalConstants.isSmooth_iff_continuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms isSmooth_iff_continuous
 
--- /-- info: 'LocalConstants.IsSmooth.mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsSmooth.mul
+/-- info: 'LocalConstants.IsSmooth.mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsSmooth.mul
 
--- /-- info: 'LocalConstants.IsSmooth.inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsSmooth.inv
+/-- info: 'LocalConstants.IsSmooth.inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsSmooth.inv
 
--- /-- info: 'LocalConstants.conductorExponent_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms conductorExponent_le_iff
+/-- info: 'LocalConstants.conductorExponent_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms conductorExponent_le_iff
 
--- /-- info: 'LocalConstants.conductorExponent_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms conductorExponent_inv
+/-- info: 'LocalConstants.conductorExponent_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms conductorExponent_inv
 
--- /-- info: 'LocalConstants.conductorExponent_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms conductorExponent_mul_le
+/-- info: 'LocalConstants.conductorExponent_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms conductorExponent_mul_le
 
--- /-- info: 'LocalConstants.conductorExponent_mul_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms conductorExponent_mul_of_ne
+/-- info: 'LocalConstants.conductorExponent_mul_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms conductorExponent_mul_of_ne
 
--- /-- info: 'LocalConstants.existsUnique_character_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms existsUnique_character_extension
+/-- info: 'LocalConstants.existsUnique_character_extension' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms existsUnique_character_extension
 
--- /-- info: 'LocalConstants.HasLevel.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms HasLevel.level_eq
+/-- info: 'LocalConstants.HasLevel.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms HasLevel.level_eq
 
--- /-- info: 'LocalConstants.exists_hasLevel_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_hasLevel_iff
+/-- info: 'LocalConstants.exists_hasLevel_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_hasLevel_iff
 
--- /-- info: 'LocalConstants.exists_hasLevel_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_hasLevel_one
+/-- info: 'LocalConstants.exists_hasLevel_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_hasLevel_one
 
--- /-- info: 'LocalConstants.HasLevel.mulShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms HasLevel.mulShift
+/-- info: 'LocalConstants.HasLevel.mulShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms HasLevel.mulShift
 
--- /-- info: 'LocalConstants.exists_isLeadingElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_isLeadingElement
+/-- info: 'LocalConstants.exists_isLeadingElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_isLeadingElement
 
--- /-- info: 'LocalConstants.IsLeadingElement.normalizedValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsLeadingElement.normalizedValuation_eq
+/-- info: 'LocalConstants.IsLeadingElement.normalizedValuation_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsLeadingElement.normalizedValuation_eq
 
--- /-- info: 'LocalConstants.IsLeadingElement.isLeadingElement_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsLeadingElement.isLeadingElement_iff
+/-- info: 'LocalConstants.IsLeadingElement.isLeadingElement_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsLeadingElement.isLeadingElement_iff
 
--- /-- info: 'LocalConstants.exists_character_of_isLeadingElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms exists_character_of_isLeadingElement
+/-- info: 'LocalConstants.exists_character_of_isLeadingElement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms exists_character_of_isLeadingElement
 
--- /-- info: 'LocalConstants.IsTame.hasLevel_traceLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsTame.hasLevel_traceLift
+/-- info: 'LocalConstants.IsTame.hasLevel_traceLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsTame.hasLevel_traceLift
 
--- /-- info: 'LocalConstants.IsSmooth.normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsSmooth.normPullback
+/-- info: 'LocalConstants.IsSmooth.normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsSmooth.normPullback
 
--- /-- info: 'LocalConstants.IsTame.depth_normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsTame.depth_normPullback
+/-- info: 'LocalConstants.IsTame.depth_normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsTame.depth_normPullback
 
--- /-- info: 'LocalConstants.normPullback_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms normPullback_apply_eq
+/-- info: 'LocalConstants.normPullback_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms normPullback_apply_eq
 
--- /-- info: 'LocalConstants.IsTame.isLeadingElement_normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsTame.isLeadingElement_normPullback
+/-- info: 'LocalConstants.IsTame.isLeadingElement_normPullback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsTame.isLeadingElement_normPullback
 
--- /-- info: 'LocalConstants.normPullback_apply_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms normPullback_apply_eq_one
+/-- info: 'LocalConstants.normPullback_apply_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms normPullback_apply_eq_one
 
--- /-- info: 'LocalConstants.unitQuotientSum_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms unitQuotientSum_eq_sum
+/-- info: 'LocalConstants.unitQuotientSum_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms unitQuotientSum_eq_sum
 
--- /-- info: 'LocalConstants.tateEpsilon_eq_tateGaussSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms tateEpsilon_eq_tateGaussSum
+/-- info: 'LocalConstants.tateEpsilon_eq_tateGaussSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tateEpsilon_eq_tateGaussSum
 
--- /-- info: 'LocalConstants.tateEpsilon_of_conductorExponent_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms tateEpsilon_of_conductorExponent_eq_zero
+/-- info: 'LocalConstants.tateEpsilon_of_conductorExponent_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tateEpsilon_of_conductorExponent_eq_zero
 
--- /-- info: 'LocalConstants.tateEpsilon_mulShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms tateEpsilon_mulShift
+/-- info: 'LocalConstants.tateEpsilon_mulShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tateEpsilon_mulShift
 
--- /-- info: 'LocalConstants.tateEpsilon_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms tateEpsilon_ne_zero
+/-- info: 'LocalConstants.tateEpsilon_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tateEpsilon_ne_zero
 
--- /-- info: 'LocalConstants.norm_tateEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms norm_tateEpsilon
+/-- info: 'LocalConstants.norm_tateEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms norm_tateEpsilon
 
--- /-- info: 'LocalConstants.tateEpsilon_eq_unitQuotientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms tateEpsilon_eq_unitQuotientSum
+/-- info: 'LocalConstants.tateEpsilon_eq_unitQuotientSum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tateEpsilon_eq_unitQuotientSum
 
--- /-- info: 'LocalConstants.conductorExponent_mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms conductorExponent_mul_of_le_half
+/-- info: 'LocalConstants.conductorExponent_mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms conductorExponent_mul_of_le_half
 
--- /-- info: 'LocalConstants.IsLeadingElement.mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms IsLeadingElement.mul_of_le_half
+/-- info: 'LocalConstants.IsLeadingElement.mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms IsLeadingElement.mul_of_le_half
 
--- /-- info: 'LocalConstants.tateEpsilon_mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
--- #guard_msgs in
--- #print axioms tateEpsilon_mul_of_le_half
+/-- info: 'LocalConstants.tateEpsilon_mul_of_le_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms tateEpsilon_mul_of_le_half
 
 /-! ## Non-vacuity
 

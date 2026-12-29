@@ -4,6 +4,11 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import LocalConstants.Local.LocalField
 
+import Mathlib.FieldTheory.KummerExtension
+import Mathlib.RingTheory.Adjoin.PowerBasis
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.RingTheory.Trace.Basic
+
 /-!
 # The totally ramified extension obtained by adjoining an `n`-th root of a uniformizer
 
@@ -28,40 +33,127 @@ namespace LocalConstants
 
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
 
+/-- If `t ^ n = ϖ` in a finite extension, then `n v_L(t) = e(L/K)`; in particular `v_L(t) > 0`. -/
+private theorem exists_valuation_of_pow_eq {L : Type*} [Field L] [ValuativeRel L]
+    [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
+    [FiniteDimensional K L] {n : ℕ} {ϖ : K} {t : L} (hϖ : 𝓋[K] ϖ = 1)
+    (ht : t ^ n = algebraMap K L ϖ) :
+    ∃ k : ℕ, 0 < k ∧ 𝓋[L] t = ((k : ℤ) : WithTop ℤ) ∧ n * k = ramificationIdx K L := by
+  have he := ramificationIdx_pos K L
+  have hv : n • 𝓋[L] t = ((ramificationIdx K L : ℤ) : WithTop ℤ) := by
+    rw [← AddValuation.map_pow, ht, normalizedValuation_algebraMap, hϖ, ← WithTop.coe_one,
+      ← WithTop.coe_nsmul, nsmul_one]
+  have ht0 : t ≠ 0 := by
+    rintro rfl
+    rcases Nat.eq_zero_or_pos n with hn | hn
+    · subst hn
+      rw [zero_nsmul, ← WithTop.coe_zero, WithTop.coe_inj] at hv
+      omega
+    · obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+      rw [AddValuation.map_zero, succ_nsmul, add_top] at hv
+      exact WithTop.top_ne_coe hv
+  obtain ⟨k, hk⟩ := exists_normalizedValuation_coe ht0
+  rw [hk, ← WithTop.coe_nsmul, WithTop.coe_inj, nsmul_eq_mul] at hv
+  have hk0 : 0 < k := pos_of_mul_pos_right (hv ▸ by exact_mod_cast he) (Int.natCast_nonneg n)
+  lift k to ℕ using hk0.le
+  exact ⟨k, by exact_mod_cast hk0, hk, by exact_mod_cast hv⟩
+
+private theorem ramificationIdx_le_finrank (L : Type*) [Field L] [ValuativeRel L]
+    [TopologicalSpace L] [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L]
+    [FiniteDimensional K L] : ramificationIdx K L ≤ Module.finrank K L := by
+  obtain ⟨f, -, hf⟩ := exists_card_residueField_eq_pow K L
+  have hpos : 0 < Module.finrank K L := Module.finrank_pos
+  exact Nat.le_of_dvd hpos (Dvd.intro f hf)
+
 /-- `X ^ n - ϖ` is irreducible (an Eisenstein polynomial) for a uniformizer `ϖ` and `n ≠ 0`. -/
 theorem irreducible_X_pow_sub_C_of_normalizedValuation_eq_one {n : ℕ} (hn : n ≠ 0) {ϖ : K}
     (hϖ : 𝓋[K] ϖ = 1) : Irreducible (X ^ n - C ϖ : K[X]) := by
-  sorry
+  have hmonic : (X ^ n - C ϖ : K[X]).Monic := monic_X_pow_sub_C ϖ hn
+  have hunit : ¬ IsUnit (X ^ n - C ϖ : K[X]) := by
+    refine not_isUnit_of_natDegree_pos _ ?_
+    rw [natDegree_X_pow_sub_C]
+    omega
+  obtain ⟨g, hg, hgd⟩ := WfDvdMonoid.exists_irreducible_factor hunit hmonic.ne_zero
+  have : Fact (Irreducible g) := ⟨hg⟩
+  have : FiniteDimensional K (AdjoinRoot g) := (AdjoinRoot.powerBasis hg.ne_zero).finite
+  obtain ⟨_, _, _, _⟩ := exists_isNonarchimedeanLocalField K (AdjoinRoot g)
+  have ht : AdjoinRoot.root g ^ n = algebraMap K (AdjoinRoot g) ϖ := by
+    have h : AdjoinRoot.mk g (X ^ n - C ϖ) = 0 := AdjoinRoot.mk_eq_zero.2 hgd
+    rw [map_sub, map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C, sub_eq_zero] at h
+    exact h
+  obtain ⟨k, hk, -, hnk⟩ := exists_valuation_of_pow_eq hϖ ht
+  have h1 := ramificationIdx_le_finrank (K := K) (AdjoinRoot g)
+  rw [(AdjoinRoot.powerBasis hg.ne_zero).finrank, AdjoinRoot.powerBasis_dim, ← hnk] at h1
+  have h2 : (X ^ n - C ϖ : K[X]).natDegree ≤ g.natDegree := by
+    rw [natDegree_X_pow_sub_C]
+    exact (Nat.le_mul_of_pos_right n hk).trans h1
+  exact (associated_of_dvd_of_natDegree_le hgd hmonic.ne_zero h2).irreducible hg
 
 variable {L : Type*} [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [Algebra K L] [ValuativeExtension K L] [FiniteDimensional K L]
   {n : ℕ} {ϖ : K} {t : L}
 
+omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
+  [ValuativeExtension K L] [FiniteDimensional K L] in
+private theorem ne_zero_of_pow_eq (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ) : n ≠ 0 := by
+  rintro rfl
+  rw [pow_zero, eq_comm, ← map_one (algebraMap K L)] at ht
+  rw [(algebraMap K L).injective ht, AddValuation.map_one] at hϖ
+  exact absurd hϖ (by decide)
+
+omit [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
+  [ValuativeExtension K L] in
+private theorem adjoin_eq_top (hL : IntermediateField.adjoin K {t} = ⊤) :
+    Algebra.adjoin K {t} = ⊤ := by
+  rw [← IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic
+    (Algebra.IsAlgebraic.isAlgebraic t), hL]
+  rfl
+
 /-- `[K(ϖ^{1/n}) : K] = n`. -/
 theorem finrank_eq_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ)
     (hL : IntermediateField.adjoin K {t} = ⊤) : Module.finrank K L = n := by
-  sorry
+  have hn := ne_zero_of_pow_eq hϖ ht
+  have hmin : X ^ n - C ϖ = minpoly K t :=
+    minpoly.eq_of_irreducible_of_monic
+      (irreducible_X_pow_sub_C_of_normalizedValuation_eq_one hn hϖ) (by simp [ht])
+      (monic_X_pow_sub_C ϖ hn)
+  rw [← IntermediateField.finrank_top', ← hL,
+    IntermediateField.adjoin.finrank (IsIntegral.of_finite K t), ← hmin, natDegree_X_pow_sub_C]
 
 /-- `K(ϖ^{1/n})/K` is totally ramified: `e = n`. -/
 theorem ramificationIdx_eq_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ)
     (hL : IntermediateField.adjoin K {t} = ⊤) : ramificationIdx K L = n := by
-  sorry
+  obtain ⟨k, hk, -, hnk⟩ := exists_valuation_of_pow_eq hϖ ht
+  refine le_antisymm ?_ (hnk ▸ Nat.le_mul_of_pos_right n hk)
+  exact (ramificationIdx_le_finrank L).trans (finrank_eq_of_pow_eq_uniformizer hϖ ht hL).le
 
 /-- `K(ϖ^{1/n})` and `K` have the same residue field. -/
 theorem card_residueField_eq_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 1)
     (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) :
     Nat.card 𝓀[L] = Nat.card 𝓀[K] := by
-  sorry
+  obtain ⟨f, hf, hef⟩ := exists_card_residueField_eq_pow K L
+  rw [ramificationIdx_eq_of_pow_eq_uniformizer hϖ ht hL,
+    finrank_eq_of_pow_eq_uniformizer hϖ ht hL] at hef
+  have : f = 1 :=
+    Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero (ne_zero_of_pow_eq hϖ ht))
+      (hef.trans (mul_one n).symm)
+  rw [hf, this, pow_one]
 
 /-- `t = ϖ^{1/n}` is a uniformizer of `K(t)`. -/
 theorem normalizedValuation_eq_one_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 1)
     (ht : t ^ n = algebraMap K L ϖ) (hL : IntermediateField.adjoin K {t} = ⊤) : 𝓋[L] t = 1 := by
-  sorry
+  obtain ⟨k, -, hv, hnk⟩ := exists_valuation_of_pow_eq hϖ ht
+  rw [ramificationIdx_eq_of_pow_eq_uniformizer hϖ ht hL] at hnk
+  have : k = 1 :=
+    Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero (ne_zero_of_pow_eq hϖ ht))
+      (hnk.trans (mul_one n).symm)
+  rw [hv, this]
+  rfl
 
 /-- `K(ϖ^{1/n})/K` is tame if and only if `p ∤ n`. -/
 theorem isTame_iff_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ)
     (hL : IntermediateField.adjoin K {t} = ⊤) : IsTame K L ↔ ¬ ringChar 𝓀[K] ∣ n := by
-  sorry
+  rw [IsTame, ramificationIdx_eq_of_pow_eq_uniformizer hϖ ht hL]
 
 /-- If `K` contains a primitive `n`-th root of unity `ζ`, then `K(t)/K`, `t = ϖ^{1/n}`, is Galois
 with group generated by `t ↦ ζ t`. -/
@@ -70,12 +162,119 @@ theorem isGalois_and_exists_generator_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 
     (hζ : IsPrimitiveRoot ζ n) :
     IsGalois K L ∧
       ∃ g : L ≃ₐ[K] L, g t = algebraMap K L ζ * t ∧ ∀ h, h ∈ Subgroup.zpowers g := by
-  sorry
+  have hn := ne_zero_of_pow_eq hϖ ht
+  have : NeZero n := ⟨hn⟩
+  have hϖ0 : ϖ ≠ 0 := by
+    rintro rfl
+    rw [AddValuation.map_zero] at hϖ
+    exact absurd hϖ (by decide)
+  have ht0 : t ≠ 0 := by
+    rintro rfl
+    rw [zero_pow hn, eq_comm, map_eq_zero] at ht
+    exact hϖ0 ht
+  have hζL := hζ.map_of_injective (algebraMap K L).injective
+  have hsplit : IsSplittingField K L (X ^ n - C ϖ) := by
+    have hroot : t ∈ (X ^ n - C ϖ).rootSet L := by
+      rw [mem_rootSet_of_ne (X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hn) ϖ)]
+      simp [ht]
+    refine ⟨?_, ?_⟩
+    · rw [Polynomial.map_sub, Polynomial.map_pow, map_X, map_C]
+      exact X_pow_sub_C_splits_of_isPrimitiveRoot hζL ht
+    · refine top_le_iff.1 (le_trans ?_ (Algebra.adjoin_mono (Set.singleton_subset_iff.2 hroot)))
+      rw [adjoin_eq_top hL]
+  have : IsGalois K L := IsGalois.of_separable_splitting_field
+    (separable_X_pow_sub_C ϖ (hζ.neZero' (R := K)).out hϖ0)
+  refine ⟨this, ?_⟩
+  -- `σ ↦ σ t / t` is a bijection onto the `n`-th roots of unity
+  have hroot (σ : L ≃ₐ[K] L) : ∃ c : K, c ^ n = 1 ∧ σ t = algebraMap K L c * t := by
+    have h : (σ t / t) ^ n = 1 := by
+      rw [div_pow, ← map_pow, ht, σ.commutes, div_self ((_root_.map_ne_zero _).2 hϖ0)]
+    obtain ⟨i, -, hi⟩ := hζL.eq_pow_of_pow_eq_one h
+    refine ⟨ζ ^ i, by rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow], ?_⟩
+    rw [map_pow, hi, div_mul_cancel₀ _ ht0]
+  choose c hcn hc using hroot
+  have hinj : Function.Injective fun σ ↦ (⟨c σ, (mem_nthRootsFinset (NeZero.pos n) 1).2 (hcn σ)⟩ :
+      nthRootsFinset n (1 : K)) := by
+    intro σ τ h
+    have h' : σ t = τ t := by rw [hc σ, hc τ, show c σ = c τ from congr_arg Subtype.val h]
+    have h2 : (σ : L →ₐ[K] L) = τ :=
+      AlgHom.ext_of_adjoin_eq_top (adjoin_eq_top hL) (by simpa using h')
+    exact AlgEquiv.ext fun y ↦ DFunLike.congr_fun h2 y
+  have hcard : Fintype.card (L ≃ₐ[K] L) = Fintype.card (nthRootsFinset n (1 : K)) := by
+    rw [Fintype.card_coe, hζ.card_nthRootsFinset, ← Nat.card_eq_fintype_card,
+      IsGalois.card_aut_eq_finrank, finrank_eq_of_pow_eq_uniformizer hϖ ht hL]
+  have hbij := (Fintype.bijective_iff_injective_and_card _).2 ⟨hinj, hcard⟩
+  obtain ⟨g, hg⟩ := hbij.2 ⟨ζ, (mem_nthRootsFinset (NeZero.pos n) 1).2 hζ.pow_eq_one⟩
+  have hgt : g t = algebraMap K L ζ * t := by rw [hc g, show c g = ζ from congr_arg Subtype.val hg]
+  refine ⟨g, hgt, fun h ↦ ?_⟩
+  obtain ⟨i, -, hi⟩ := hζ.eq_pow_of_pow_eq_one (hcn h)
+  have hpow (i : ℕ) : (g ^ i) t = algebraMap K L ζ ^ i * t := by
+    induction i with
+    | zero => simp
+    | succ i ih =>
+      rw [pow_succ', AlgEquiv.mul_apply, ih, map_mul, map_pow, g.commutes, hgt, pow_succ,
+        mul_assoc]
+  have : h = g ^ i := by
+    have h2 : (h : L →ₐ[K] L) = (g ^ i : L ≃ₐ[K] L) := by
+      refine AlgHom.ext_of_adjoin_eq_top (adjoin_eq_top hL) ?_
+      rw [Set.eqOn_singleton]
+      change h t = (g ^ i) t
+      rw [hc h, hpow, ← hi, map_pow]
+    exact AlgEquiv.ext fun y ↦ DFunLike.congr_fun h2 y
+  exact this ▸ Subgroup.npow_mem_zpowers g i
 
 /-- `Tr_{K(t)/K}(t^j) = 0` if `n ∤ j`, for `t = ϖ^{1/n}`. -/
 theorem trace_zpow_eq_zero_of_pow_eq_uniformizer (hϖ : 𝓋[K] ϖ = 1) (ht : t ^ n = algebraMap K L ϖ)
     (hL : IntermediateField.adjoin K {t} = ⊤) {j : ℤ} (hj : ¬ (n : ℤ) ∣ j) :
     Algebra.trace K L (t ^ j) = 0 := by
-  sorry
+  classical
+  have hn := ne_zero_of_pow_eq hϖ ht
+  have ht0 : t ≠ 0 := by
+    rintro rfl
+    rw [zero_pow hn, eq_comm, map_eq_zero] at ht
+    rw [ht, AddValuation.map_zero] at hϖ
+    exact absurd hϖ (by decide)
+  set pb := PowerBasis.ofAdjoinEqTop (IsIntegral.of_finite K t) (adjoin_eq_top hL) with hpb
+  have hgen : pb.gen = t := PowerBasis.ofAdjoinEqTop_gen _ _
+  have hdim : pb.dim = n := by
+    rw [← pb.finrank, finrank_eq_of_pow_eq_uniformizer hϖ ht hL]
+  -- reduce to `t ^ r` with `0 < r < n`
+  set r : ℕ := (j % n).toNat with hr
+  have hr' : (r : ℤ) = j % n := Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast hn))
+  have hrn : r < n := by
+    have := Int.emod_lt_of_pos j (show (0 : ℤ) < n by omega)
+    omega
+  have hr0 : r ≠ 0 := by
+    intro h0
+    refine hj (Int.dvd_of_emod_eq_zero ?_)
+    rw [← hr', h0, Nat.cast_zero]
+  have htj : t ^ j = (ϖ ^ (j / n)) • t ^ r := by
+    rw [Algebra.smul_def, map_zpow₀, ← ht, ← zpow_natCast t n, ← zpow_mul, ← zpow_natCast t r,
+      ← zpow_add₀ ht0, hr', Int.mul_ediv_add_emod]
+  rw [htj, map_smul]
+  suffices h : Algebra.trace K L (t ^ r) = 0 by rw [h, smul_zero]
+  rw [Algebra.trace_eq_matrix_trace pb.basis, Matrix.trace]
+  refine Finset.sum_eq_zero fun i _ ↦ ?_
+  have hbasis (k : Fin pb.dim) : pb.basis k = t ^ (k : ℕ) := by rw [pb.basis_eq_pow, hgen]
+  have hi : (i : ℕ) < n := hdim ▸ i.2
+  rw [Matrix.diag_apply, Algebra.leftMulMatrix_eq_repr_mul, hbasis, ← pow_add]
+  by_cases h : r + i < n
+  · have h' : r + (i : ℕ) < pb.dim := hdim.symm ▸ h
+    rw [show t ^ (r + (i : ℕ)) = pb.basis ⟨_, h'⟩ from (hbasis ⟨_, h'⟩).symm, pb.basis.repr_self,
+      Finsupp.single_eq_of_ne]
+    rw [Ne, Fin.ext_iff]
+    change ¬ (i : ℕ) = r + i
+    omega
+  · have h' : r + (i : ℕ) - n < pb.dim := by omega
+    have : t ^ (r + (i : ℕ)) = ϖ • pb.basis ⟨_, h'⟩ := by
+      rw [hbasis, Algebra.smul_def, ← ht, ← pow_add]
+      congr 1
+      change r + (i : ℕ) = n + (r + i - n)
+      omega
+    rw [this, map_smul, pb.basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_of_ne,
+      smul_zero]
+    rw [Ne, Fin.ext_iff]
+    change ¬ (i : ℕ) = r + i - n
+    omega
 
 end LocalConstants
