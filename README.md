@@ -9,7 +9,7 @@ packages": structures that record published theorems resting on foundations Math
 
 ## Status
 
-Work in progress; nothing proved yet. The modules are placeholders.
+Work in progress; nothing proved yet. The finite part is stated (statement gate F0); the local modules are placeholders.
 
 ## Layout
 

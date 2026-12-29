@@ -1,3 +1,4 @@
+import LocalConstants.Finite.Digits
 import LocalConstants.Finite.GaussSum
 import LocalConstants.Finite.Stickelberger
 import LocalConstants.Finite.HasseDavenport

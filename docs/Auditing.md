@@ -15,8 +15,9 @@ the landing page, see the [README](../README.md).
 ## What a successful build certifies
 
 [`LocalConstants/Spec.lean`](../LocalConstants/Spec.lean) is imported by the root module
-`LocalConstants.lean`, so a successful `lake build` also checks everything in it. `Spec.lean` is
-empty so far, so a build currently certifies no mathematical result.
+`LocalConstants.lean`, so a successful `lake build` also checks everything in it. The finite part is
+at its statement gate: `Spec.lean` pins its definitions and restates its theorems, whose proofs are
+still `sorry`. A build therefore certifies the form of the statements, but no mathematical result.
 
 To be completed: the statements, definition guards and axiom guards that a build checks.
 
