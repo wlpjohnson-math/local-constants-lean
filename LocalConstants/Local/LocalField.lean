@@ -977,8 +977,11 @@ private theorem exists_adaptedBasis {P : L} (hP : 𝓋[L] P = 1) {f : ℕ}
     exact Submodule.sum_mem _ fun ij _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨ij, rfl⟩)
   refine ⟨Module.Basis.mk hli hspan, fun ij ↦ by rw [Module.Basis.mk_apply], formula⟩
 
-/-- An adapted basis exists. -/
-private theorem exists_basis :
+/-- **Adapted basis.** For a finite extension `L/K` of local fields, with `f` the residue degree,
+there are a uniformizer `P` of `L`, lifts `b` of a residue basis, and a `K`-basis
+`B (i, j) = b i * P ^ j` of `L` (`j < e(L/K)`) for which the valuation of `∑ c_{ij} B_{ij}` is the
+minimum of `e · v_K(c_{ij}) + j`. -/
+theorem exists_adaptedBasis_valuation :
     ∃ (f : ℕ) (P : L) (bk : Module.Basis (Fin f) 𝓀[K] 𝓀[L]) (b : Fin f → 𝒪[L])
       (B : Module.Basis (Fin f × Fin (ramificationIdx K L)) K L), 𝓋[L] P = 1 ∧
       (∀ i, IsLocalRing.residue 𝒪[L] (b i) = bk i) ∧
@@ -999,7 +1002,7 @@ private theorem exists_basis :
 private theorem zero_le_iff_isIntegral (x : L) : 0 ≤ 𝓋[L] x ↔ IsIntegral 𝒪[K] x := by
   constructor
   · intro hx
-    obtain ⟨f, P, bk, b, B, hP, hb, hB, hf⟩ := exists_basis (K := K) (L := L)
+    obtain ⟨f, P, bk, b, B, hP, hb, hB, hf⟩ := exists_adaptedBasis_valuation (K := K) (L := L)
     have he : 0 < ramificationIdx K L := (valuation_algebraMap_eq (L := L) (0 : K)).2
     let S : Subalgebra 𝒪[K] L :=
       { carrier := {y | 0 ≤ 𝓋[L] y}
@@ -1055,7 +1058,7 @@ private theorem exists_basis_prod :
         (∀ i, i ∉ t → σ i = i) →
           ((⌈((t.card * m : ℤ) : ℚ) / ramificationIdx K L⌉ : ℤ) : WithTop ℤ) ≤
             𝓋[K] (∏ i ∈ t, Algebra.leftMulMatrix B x (σ i) i) := by
-  obtain ⟨f, P, bk, b, B, hP, hb, hB, hf⟩ := exists_basis (K := K) (L := L)
+  obtain ⟨f, P, bk, b, B, hP, hb, hB, hf⟩ := exists_adaptedBasis_valuation (K := K) (L := L)
   refine ⟨_, inferInstance, inferInstance, B, fun x m hx σ t hσ ↦ ?_⟩
   have he : 0 < ramificationIdx K L := (valuation_algebraMap_eq (L := L) (0 : K)).2
   have hentry (i' i : Fin f × Fin (ramificationIdx K L)) :
@@ -1208,7 +1211,7 @@ private theorem trace_norm_bounds {x : L} {m : ℤ} (hm : 0 ≤ m) (hx : (m : Wi
 private theorem exists_trace_eq_unit (ht : IsTame K L) :
     ∃ a : L, 0 ≤ 𝓋[L] a ∧ 𝓋[K] (Algebra.trace K L a) = 0 := by
   classical
-  obtain ⟨f, P, bk, b, B, hP, hb, hB, hf⟩ := exists_basis (K := K) (L := L)
+  obtain ⟨f, P, bk, b, B, hP, hb, hB, hf⟩ := exists_adaptedBasis_valuation (K := K) (L := L)
   have he : 0 < ramificationIdx K L := (valuation_algebraMap_eq (L := L) (0 : K)).2
   obtain ⟨abar, habar⟩ : ∃ y : 𝓀[L], Algebra.trace 𝓀[K] 𝓀[L] y ≠ 0 := by
     by_contra! h
@@ -1369,7 +1372,7 @@ theorem normalizedValuation_algebraMap (x : K) :
 theorem exists_card_residueField_eq_pow :
     ∃ f : ℕ, Nat.card 𝓀[L] = Nat.card 𝓀[K] ^ f ∧
       ramificationIdx K L * f = Module.finrank K L := by
-  obtain ⟨f, P, bk, b, B, -⟩ := exists_basis (K := K) (L := L)
+  obtain ⟨f, P, bk, b, B, -⟩ := exists_adaptedBasis_valuation (K := K) (L := L)
   refine ⟨f, ?_, ?_⟩
   · rw [Module.natCard_eq_pow_finrank (K := 𝓀[K]), Module.finrank_eq_card_basis bk,
       Fintype.card_fin]
