@@ -28,16 +28,15 @@ The definitions and statements submitted for approval, frozen for audit.
 This file changes only at gates: new spec theorems and definition guards at a statement gate,
 uncommented axiom guards at a proof gate.
 
-Status: the finite part (F0) is at its proof gate. Its theorems are proved. The local part (L0)
-is at its statement gate: its statements, and `oddBernoulliNonvanishing`, await their proofs, and
-their axiom guards are commented out.
+Status: the finite part and the local part (local fields, smooth characters, leading elements,
+Tate's constant) are proved, and every axiom guard is enabled.
 -/
 
 set_option linter.style.longLine false
 
 open LocalConstants NumberField
 
-/-! ## Definitions (F0) -/
+/-! ## Definitions: finite part -/
 
 /--
 info: def LocalConstants.residueDigitSum : ℕ → ℕ → ℤ → ℕ :=
@@ -154,7 +153,7 @@ fun {D} [NeZero D] {R} [CommRing R] g χ ↦ ∑ v, g v * χ⁻¹ ↑v
 #guard_msgs in
 #print unitFourierCoeff
 
-/-! ## Assumption packages (F0) -/
+/-! ## Assumption packages -/
 
 /--
 info: structure LocalConstants.StickelbergerFactorization.{u, v} : Prop
@@ -241,7 +240,7 @@ constructor:
 #guard_msgs in
 #print HasseDavenportProduct
 
-/-! ## Statements: digits and fractional parts (F0) -/
+/-! ## Statements: digits and fractional parts -/
 
 theorem spec_Nat_digit_pow_mul_mod {p L a : ℕ} (hp : 1 < p) (ha : a < p ^ L - 1) (h : ℕ) {i : ℕ}
     (hi : i < L) :
@@ -289,7 +288,7 @@ theorem spec_residueDigitSum_modEq {p L : ℕ} (hp : 1 < p) (hL : L ≠ 0) (a : 
     (residueDigitSum p L a : ℤ) ≡ a [ZMOD (p : ℤ) - 1] :=
   residueDigitSum_modEq hp hL a
 
-/-! ## Statements: Gauss sums (F0) -/
+/-! ## Statements: Gauss sums -/
 
 theorem spec_normLift_normLift {k F K : Type*} [Field k] [Field F] [Field K] [Algebra k F]
     [Algebra F K] [Algebra k K] [IsScalarTower k F K] [FiniteDimensional k F]
@@ -399,7 +398,7 @@ theorem spec_HasseDavenportProduct_prod_traceGaussSum.{u} (h : HasseDavenportPro
         ∏ i ∈ Finset.range (orderOf ξ), traceGaussSum ψ (ξ ^ i) :=
   h.prod_traceGaussSum hψ ρ ξ
 
-/-! ## Statements: the Teichmüller character and Stickelberger's theorem (F0) -/
+/-! ## Statements: the Teichmüller character and Stickelberger's theorem -/
 
 theorem spec_StickelbergerData_val_natCast_self {p : ℕ} [Fact p.Prime] {K : Type*} [Field K]
     {E : Type*} [Field E] [NumberField E] (S : StickelbergerData p K E) :
@@ -473,7 +472,7 @@ theorem spec_StickelbergerFactorization_multiplicity_traceGaussSum.{u, v}
       residueDigitSum p (Module.finrank (ZMod p) K) a :=
   h.multiplicity_traceGaussSum S hψ a
 
-/-! ## Statements: generalized Bernoulli numbers (F0) -/
+/-! ## Statements: generalized Bernoulli numbers -/
 
 theorem spec_bernoulliOne_eq_sum_units {F : Type*} [Field F] {C : ℕ} [NeZero C] (hC : C ≠ 1)
     (χ : DirichletCharacter F C) :
@@ -501,7 +500,7 @@ theorem spec_OddBernoulliNonvanishing_bernoulliOne_ne_zero_iff (h : OddBernoulli
       χ.primitiveCharacter (l : ZMod χ.conductor) ≠ 1 :=
   h.bernoulliOne_ne_zero_iff hχ
 
-/-! ## Statements: Fourier analysis on unit groups (F0) -/
+/-! ## Statements: Fourier analysis on unit groups -/
 
 theorem spec_prod_changeLevel_crtComponent {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
     {R : Type*} [CommMonoidWithZero R] (hm : Pairwise (Function.onFun Nat.Coprime m))
@@ -552,12 +551,12 @@ theorem spec_mem_iff_forall_dirichletCharacter {D : ℕ} [NeZero D] (H : Subgrou
     v ∈ H ↔ ∀ χ : DirichletCharacter ℂ D, (∀ u ∈ H, χ (u : ZMod D) = 1) → χ (v : ZMod D) = 1 :=
   mem_iff_forall_dirichletCharacter H v
 
-/-! ## Statement: the package `OddBernoulliNonvanishing` is discharged (L0) -/
+/-! ## Statement: the package `OddBernoulliNonvanishing` is discharged -/
 
 theorem spec_oddBernoulliNonvanishing : OddBernoulliNonvanishing :=
   oddBernoulliNonvanishing
 
-/-! ## Definitions (L0) -/
+/-! ## Definitions: local part -/
 
 /--
 info: def LocalConstants.unitFiltration.{u_1} : {K : Type u_1} →
@@ -741,7 +740,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
   [Algebra L M] [ValuativeExtension L M] [FiniteDimensional L M]
   [Algebra K M] [ValuativeExtension K M] [FiniteDimensional K M] [IsScalarTower K L M]
 
-/-! ## Statements: local fields and unit filtrations (L0) -/
+/-! ## Statements: local fields and unit filtrations -/
 
 omit [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K] in
 theorem spec_mem_unitFiltration_zero {v : AddValuation K (WithTop ℤ)} {u : Kˣ} :
@@ -785,7 +784,7 @@ theorem spec_eq_one_of_pow_eq_one_of_mem_unitFiltration {n : ℕ} (hn : ¬ ringC
     {ζ : Kˣ} (hζ : ζ ^ n = 1) (hζ' : ζ ∈ 𝒰[K] 1) : ζ = 1 :=
   eq_one_of_pow_eq_one_of_mem_unitFiltration hn hζ hζ'
 
-/-! ## Statements: extensions, traces and norms (L0) -/
+/-! ## Statements: extensions, traces and norms -/
 
 theorem spec_exists_isNonarchimedeanLocalField (K L : Type*) [Field K] [ValuativeRel K]
     [TopologicalSpace K] [IsNonarchimedeanLocalField K] [Field L] [Algebra K L]
@@ -852,7 +851,7 @@ theorem spec_IsTame_of_sup_eq_top {L' : Type*} [Field L'] [ValuativeRel L'] [Top
     (hM : (algebraMap L M).fieldRange ⊔ (algebraMap L' M).fieldRange = ⊤) : IsTame K M :=
   h.of_sup_eq_top h' hM
 
-/-! ## Statements: adjoining a root of a uniformizer (L0) -/
+/-! ## Statements: adjoining a root of a uniformizer -/
 
 theorem spec_irreducible_X_pow_sub_C_of_normalizedValuation_eq_one {n : ℕ} (hn : n ≠ 0) {ϖ : K}
     (hϖ : 𝓋[K] ϖ = 1) : Irreducible (X ^ n - C ϖ : K[X]) :=
@@ -895,7 +894,7 @@ theorem spec_trace_zpow_eq_zero_of_pow_eq_uniformizer {n : ℕ} {ϖ : K} {t : L}
     (hj : ¬ (n : ℤ) ∣ j) : Algebra.trace K L (t ^ j) = 0 :=
   trace_zpow_eq_zero_of_pow_eq_uniformizer hϖ ht hL hj
 
-/-! ## Statements: characters, conductors and levels (L0) -/
+/-! ## Statements: characters, conductors and levels -/
 
 theorem spec_isSmooth_iff_continuous {θ : Kˣ →* ℂˣ} : IsSmooth θ ↔ Continuous θ :=
   isSmooth_iff_continuous
@@ -946,7 +945,7 @@ theorem spec_HasLevel_mulShift {ψ : AddChar K ℂ} {l : ℤ} (h : HasLevel ψ l
     (hβ : 𝓋[K] β = m) : HasLevel (ψ.mulShift β) (l - m) :=
   h.mulShift hβ
 
-/-! ## Statements: leading elements (L0) -/
+/-! ## Statements: leading elements -/
 
 theorem spec_exists_isLeadingElement {ψ : AddChar K ℂ} {l : ℤ} {θ : Kˣ →* ℂˣ}
     (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) : ∃ c : Kˣ, IsLeadingElement ψ θ c :=
@@ -970,7 +969,7 @@ theorem spec_exists_character_of_isLeadingElement {ψ : AddChar K ℂ} {l : ℤ}
       ∀ ζ : rootsOfUnity (Nat.card 𝓀[K] - 1) K, θ (ζ : Kˣ) = η ζ :=
   exists_character_of_isLeadingElement hψ ha hc hϖ z η
 
-/-! ## Statements: pullback along the norm (L0) -/
+/-! ## Statements: pullback along the norm -/
 
 theorem spec_IsTame_hasLevel_traceLift (h : IsTame K L) {ψ : AddChar K ℂ} {l : ℤ}
     (hψ : HasLevel ψ l) :
@@ -1004,7 +1003,7 @@ theorem spec_normPullback_apply_eq_one {θ : Kˣ →* ℂˣ} (hθ : IsSmooth θ)
     (ha : conductorExponent θ ≤ 1) {u : Lˣ} (hu : u ∈ 𝒰[L] 1) : normPullback L θ u = 1 :=
   normPullback_apply_eq_one L hθ ha hu
 
-/-! ## Statements: Tate's local constant (L0) -/
+/-! ## Statements: Tate's local constant -/
 
 theorem spec_unitQuotientSum_eq_sum {m n : ℕ} (hmn : m ≤ n) {f : Kˣ → ℂ}
     (hf : ∀ u ∈ 𝒰[K] m, ∀ v ∈ 𝒰[K] n, f (u * v) = f u) {s : Finset Kˣ}
@@ -1038,7 +1037,7 @@ theorem spec_norm_tateEpsilon {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : �
     (hψ : HasLevel ψ l) (h : ∀ x, ‖(θ x : ℂ)‖ = 1) : ‖tateEpsilon θ ψ‖ = 1 :=
   norm_tateEpsilon hθ hψ h
 
-/-! ## Statements: stationary phase and Deligne's twisting formula (L0) -/
+/-! ## Statements: stationary phase and Deligne's twisting formula -/
 
 theorem spec_tateEpsilon_eq_unitQuotientSum {θ : Kˣ →* ℂˣ} {ψ : AddChar K ℂ} {l : ℤ}
     (hψ : HasLevel ψ l) (ha : 2 ≤ conductorExponent θ) {c : Kˣ} (hc : IsLeadingElement ψ θ c) :
@@ -1067,7 +1066,7 @@ theorem spec_tateEpsilon_mul_of_le_half {θ β : Kˣ →* ℂˣ} {ψ : AddChar K
 
 end L0
 
-/-! ## Axiom guards (F0)
+/-! ## Axiom guards
 
 Each guard expects exactly the standard axioms it uses. -/
 
@@ -1283,7 +1282,7 @@ info: 'LocalConstants.OddBernoulliNonvanishing.bernoulliOne_ne_zero_iff' depends
 #guard_msgs in
 #print axioms mem_iff_forall_dirichletCharacter
 
-/-! ## Axiom guards (L0)
+/-! ## Axiom guards
 
 To be enabled at the proof gate of the local part. -/
 

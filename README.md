@@ -9,7 +9,7 @@ packages": structures that record published theorems resting on foundations Math
 
 ## Status
 
-Work in progress. The finite part (F0) is proved; the local part needed for characters (L0: local fields, leading elements, Tate's constant) is stated, not proved; the other local modules are placeholders.
+Work in progress. The finite part and the local part used by the character forms (local fields, smooth characters, leading elements, Tate's constant, stationary phase, Deligne's twisting formula) are proved. The other local modules are placeholders.
 
 ## Layout
 
