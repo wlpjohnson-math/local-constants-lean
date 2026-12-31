@@ -3,13 +3,13 @@
 Classical results from the literature that our papers need, formalized in Lean 4 + Mathlib, written
 in Mathlib style and aimed at upstreaming to Mathlib. The finite part covers Gauss and Jacobi sums,
 Stickelberger, Hasse–Davenport, Gross–Koblitz, Bernoulli nonvanishing and Fourier analysis on unit
-groups. The local part covers local fields, Herbrand functions, the Weil group, Tate's local
-constants of characters, conductors and induction. The repository also holds the "assumption
+groups. The local part covers local fields, smooth characters and their leading elements, Tate's local
+constants of characters, stationary phase and Deligne's twisting formula. The repository also holds the "assumption
 packages": structures that record published theorems resting on foundations Mathlib lacks.
 
 ## Status
 
-Work in progress. The finite part and the local part used by the character forms (local fields, smooth characters, leading elements, Tate's constant, stationary phase, Deligne's twisting formula) are proved. The other local modules are placeholders.
+Work in progress. The finite part and the local part used by the character forms (local fields, smooth characters, leading elements, Tate's constant, stationary phase, Deligne's twisting formula) are proved.
 
 ## Layout
 
@@ -25,12 +25,10 @@ Work in progress. The finite part and the local part used by the character forms
 
 ## Dependency chain
 
-This is the first of four repositories, each depending only on those before it:
+This is the base repository; it depends only on Mathlib. The repositories built on it are:
 
-1. **local-constants-lean** (`LocalConstants`), this repository; depends on Mathlib
-2. gauss-sum-converse-lean (`GaussSumConverse`)
-3. weil-converse-lean (`WeilConverse`)
-4. weil-converse-gl-lean (`WeilConverseGL`)
+- gauss-sum-converse-lean (`GaussSumConverse`)
+- weil-converse-lean (`WeilConverse`)
 
 ## Building
 
